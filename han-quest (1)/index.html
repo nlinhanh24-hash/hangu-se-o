@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hàn Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}
+/* layout: menu ngang, cột giữa 880px, banner + thẻ lớn + lộ trình zigzag */
+:root{--bg:#f6f5f1;--card:#fff;--fg:#222750;--mut:#62668a;--ink:#252b63;--onink:#fff;--hot:#e8603f;--sun:#ffbf47;--soft:#ecedfb;--line:#e1e1ea;--good:#17794c;--bad:#c23b2e;--btn:#252b63;--onbtn:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121428;--card:#1b1e3a;--fg:#eef0ff;--mut:#a9add0;--ink:#2b316b;--soft:#262a52;--line:#343862;--good:#63d6a0;--bad:#ff8d80;--btn:#b9c0ff;--onbtn:#14162d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121428;--card:#1b1e3a;--fg:#eef0ff;--mut:#a9add0;--ink:#2b316b;--soft:#262a52;--line:#343862;--good:#63d6a0;--bad:#ff8d80;--btn:#b9c0ff;--onbtn:#14162d;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 'Be Vietnam Pro','Noto Sans KR',sans-serif}
+.wrap{max-width:880px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.logo{font:700 1.3rem Lexend,sans-serif}.logo i{color:var(--hot);font-style:normal}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;color:var(--mut);white-space:nowrap}nav button.on{color:var(--fg);border-color:var(--hot)}
+h1,h2,h3{font-family:Lexend,'Noto Sans KR',sans-serif;line-height:1.3;margin:0;text-wrap:balance}h2{font-size:1.7rem}h4{margin:12px 0 0;color:var(--hot)}p{margin:6px 0}
+.ko{font-family:'Noto Sans KR',sans-serif}.mut,small{color:var(--mut)}
+section{display:grid;gap:16px;padding-bottom:24px;min-width:0}section>*{min-width:0}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;min-width:0;max-width:100%}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--hot)}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}button:disabled{opacity:.4}
+.pri,.opts .on{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input{flex:1}
+.hero{background:var(--ink);color:var(--onink);border-radius:22px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.hero h1{font-size:1.9rem}.hero em{color:var(--sun);font-style:normal;display:block}.nums{display:flex;gap:24px;margin-top:18px}.nums b{font:700 1.4rem Lexend;display:block}
+.hero svg{width:250px;max-width:100%}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;min-width:0}
+.growth{grid-template-columns:2fr 1fr;align-items:center}.soft{background:var(--soft);border-radius:14px;padding:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--hot)}
+#steps,#week{display:flex;flex-wrap:wrap;gap:6px}#steps span,#week span{font-size:.78rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}#steps .got,#week .got{background:var(--hot);border-color:var(--hot);color:#fff}#week .now{border:1.5px dashed var(--hot)}
+#streak{font:700 2rem Lexend}
+#tree{width:150px;justify-self:center;transform:scale(var(--g));transform-origin:bottom}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{border-radius:18px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.tile svg{width:100%;background:var(--soft);border-radius:12px}.tile span{font-weight:400;color:var(--mut);font-size:.88rem}.tile b{font:600 1.05rem Lexend}
+#road{display:grid;gap:18px}.node{display:flex;gap:14px;align-items:center;width:85%}.node:nth-child(even){flex-direction:row-reverse;justify-self:end}
+.node>b{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--line);background:var(--card);font-family:Lexend}.node.pass>b{background:var(--hot);border-color:var(--hot);color:#fff}
+.stop{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px}
+.stop button{padding:6px 12px;font-size:.85rem}
+#face{min-height:220px;border-radius:20px;font:700 2.4rem 'Noto Sans KR';overflow-wrap:anywhere}#face.back{background:var(--soft)}
+#grade{justify-content:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:0}summary{cursor:pointer;font-weight:600}.ex{background:var(--soft);margin-top:6px}
+.note{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px}.warn b{color:var(--bad)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;font-size:.85rem;max-width:100%}.chip b{font-size:1.1rem}.chip em{color:var(--hot);font-style:normal;font-weight:600}
+.quiz{display:grid;gap:12px}.quiz:empty{display:none}.opts{display:grid;gap:8px;align-content:start}.opts button{border-radius:14px;text-align:left}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px}.fb{display:grid;gap:8px;justify-items:start}
+.bubble{background:var(--soft);border-radius:20px 20px 20px 4px;padding:16px;font-size:1.3rem}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+footer{background:var(--ink);color:var(--onink);border-radius:22px;padding:24px;font:600 1.15rem Lexend;margin-bottom:24px}
+#toast{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);text-align:center;background:var(--sun);color:#222750}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.growth{grid-template-columns:minmax(0,1fr)}.node{width:100%}.hero h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Hàn<i>Quest.</i></div><nav><button data-t="home">Trang chủ</button><button data-t="path">Lộ trình</button><button data-t="test">Ôn tập</button><button data-t="gram">Học liệu</button><button data-t="tools">Công cụ</button></nav></header>
+<main>
+<section id="home">
+ <div class="hero"><div><h1>Học theo từng chặng,<em>nhớ theo từng bài.</em></h1><div class="nums"><div><b>15</b>bài học</div><div><b id="ng"></b>ngữ pháp</div><div><b id="nw"></b>từ vựng</div></div></div><div data-art="한글"></div></div>
+ <div class="panel" id="acc" hidden><div class="row"><button id="login" class="pri">Đăng nhập Google</button><button id="logout" hidden>Đăng xuất</button></div><div class="mut" id="accmsg">Đang tải…</div></div>
+ <div class="panel growth"><div style="display:grid;gap:10px;min-width:0"><h2 id="stage"></h2><div class="soft"><div id="need"></div><div class="bar"><i id="xpbar"></i></div><div id="steps"></div></div><div class="soft"><div><span id="streak"></span> ngày học liên tiếp</div><div id="week"></div></div></div>
+ <svg id="tree" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 108V40" stroke="#8a5a3b" stroke-width="7"/><circle cx="50" cy="32" r="28" fill="#4fae7c"/><circle cx="28" cy="52" r="17" fill="#6cc492"/><circle cx="73" cy="52" r="18" fill="#3d9a6c"/><circle cx="62" cy="24" r="5" fill="#e8603f"/><circle cx="35" cy="42" r="5" fill="#ffbf47"/></svg></div>
+ <div id="board"></div>
+ <h2>Chọn nội dung học</h2><div id="due2" class="mut"></div>
+ <div class="grid"><button class="tile" data-go="path"><div data-art="카드"></div><b>Lộ trình & flashcard</b><span>15 chặng, thẻ từ theo chủ đề từng bài.</span></button><button class="tile" data-go="gram"><div data-art="문법"></div><b>Học liệu ngữ pháp</b><span>Giải thích dễ hiểu, bóc tách câu, bài tập.</span></button><button class="tile" data-go="test"><div data-art="시험"></div><b>Ôn tập & kiểm tra</b><span>Đề xếp trình độ, giữa khóa, cuối khóa.</span></button></div>
+ <h2>Công cụ</h2>
+ <div class="grid"><button class="tile" data-go="talk"><div data-art="말"></div><b>Luyện nói phản xạ</b><span>Trả lời tình huống trong 10 giây.</span></button><button class="tile" data-go="ana"><div data-art="분석"></div><b>Phân tích câu</b><span>Tách từ, trợ từ, đuôi câu.</span></button><button class="tile" data-go="find"><div data-art="사전"></div><b>Tra cứu từ vựng</b><span>Gõ tiếng Hàn hoặc tiếng Việt.</span></button></div>
+</section>
+<section id="path"><h2>Lộ trình sơ cấp 1</h2><p class="mut">Chặng sáng màu khi bài tập đạt từ 70%.</p><div id="pq" class="panel quiz"></div><div id="road"></div></section>
+<section id="learn"><div class="row"><button data-go="path">Về lộ trình</button><select id="topic" aria-label="Bài"></select><button id="dir">Hàn → Việt</button></div><div id="due" class="mut"></div><button id="face"></button><div class="row"><button id="say">Nghe</button></div><div class="row" id="grade"><button data-g="0">Quên</button><button data-g="1">Khó</button><button data-g="2" class="pri">Dễ</button></div><button id="more" class="pri">Ôn thêm cả bài</button></section>
+<section id="test"><h2>Ôn tập & kiểm tra trình độ</h2><p class="mut">Đề tự soạn, 20 câu gồm nghe, đọc, ngữ pháp. Đây là đề luyện, không phải đề chính thức của Viện Sejong.</p><div class="row"><button class="pri" data-ex="level">Xếp trình độ</button><button data-ex="mid">Giữa khóa (bài 1–7)</button><button data-ex="end">Cuối khóa (bài 8–15)</button></div><div id="tq" class="panel quiz"></div></section>
+<section id="gram"><h2>Học liệu: ngữ pháp 15 bài</h2><select id="lesson" aria-label="Chọn bài"></select><div id="points" style="display:grid;gap:12px;min-width:0"></div><div id="gq" class="panel quiz"></div></section>
+<section id="tools"><h2>Công cụ</h2><button class="panel" data-go="talk"><b>Luyện nói phản xạ</b></button><button class="panel" data-go="ana"><b>Phân tích câu</b></button><button class="panel" data-go="find"><b>Tra cứu và thêm từ</b></button><button class="panel" data-go="num"><b>Số đếm và lượng từ</b></button></section>
+<section id="talk"><h2>Luyện nói phản xạ</h2><div class="row"><select id="sc" aria-label="Tình huống"></select><select id="lv" aria-label="Mức"><option value="0">Nhìn câu mẫu</option><option value="1">Gợi ý tiếng Việt</option><option value="2">Tự trả lời</option></select></div><div id="tk" class="panel"></div></section>
+<section id="ana"><h2>Phân tích câu</h2><p class="mut">Phân tích theo quy tắc, hợp với câu sơ cấp ngắn. Từ lạ hoặc câu phức có thể sai.</p><form id="af" class="row"><input id="at" class="ko" value="저는 도서관에서 한국어를 공부해요." aria-label="Câu"><button class="pri">Phân tích</button></form><div id="aout" class="chips"></div></section>
+<section id="find"><h2>Tra cứu từ vựng</h2><input id="q" placeholder="Tiếng Hàn hoặc tiếng Việt, không dấu cũng được" aria-label="Tìm từ"><div id="res" class="panel"></div><h3>Thêm từ từ sách của bạn</h3><p class="mut">Dán mỗi dòng theo dạng: từ tiếng Hàn = nghĩa. Chọn bài để thẻ vào đúng bộ.</p><select id="al" aria-label="Thêm vào bài"></select><textarea id="bulk" rows="5" style="font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px" aria-label="Danh sách từ"></textarea><button id="addb" class="pri">Thêm vào flashcard</button></section>
+<section id="num"><h2>Số đếm và lượng từ</h2><input id="n" type="number" min="0" value="25" aria-label="Số"><div id="nout" class="panel"></div><p class="mut">Hán Hàn: tiền, ngày, tháng, phút. Thuần Hàn: tuổi, giờ, đếm người và vật.</p><div style="overflow-x:auto"><table id="cnt"></table></div></section>
+</main>
+<footer>Mỗi ngày một chút. <span class="ko">화이팅!</span></footer>
+</div><div id="toast" role="status"></div>
+<script>
+// Mỗi mục: [cấu trúc, cách dùng, cách ghép, ví dụ (| ngăn câu), mẹo nhớ, lỗi hay mắc]
+const G=[
+["Giới thiệu",[
+["N입니다 / N입니까?","“Là …”, lịch sự trang trọng. 입니까 dùng để hỏi.","Gắn liền sau danh từ.","저는 학생입니다. = Tôi là học sinh.|베트남 사람입니까? = Bạn là người Việt Nam phải không?","다 là kể, 까 là hỏi.","Viết rời “학생 입니다”. Phải viết liền."],
+["N은/는","Đánh dấu chủ đề: “còn về N thì…”.","Có patchim + 은, không có + 는.","저는 민수입니다. = Tôi là Minsu.|선생님은 한국 사람입니다. = Thầy giáo là người Hàn.","Có đáy (patchim) thì 은, không đáy thì 는.","Viết 저은. 저 không có patchim nên là 저는."]]],
+["Trường học",[
+["이/그/저, 여기/거기/저기","이것 cái này (gần người nói), 그것 cái đó (gần người nghe), 저것 cái kia (xa cả hai). Nơi chốn: 여기, 거기, 저기.","이/그/저 đứng trước danh từ: 이 책.","이것은 책입니다. = Cái này là sách.|여기는 도서관입니다. = Đây là thư viện.","이 gần tôi, 그 gần bạn, 저 xa cả hai.","Dùng 저 cho vật ở gần người nghe. Khi đó dùng 그."],
+["N이/가","Đánh dấu chủ ngữ, thường là thông tin mới.","Có patchim + 이, không có + 가.","책이 있습니다. = Có sách.|친구가 옵니다. = Bạn đến.","누가 hỏi ai thì trả lời bằng 이/가.","나가, 저가. Đúng là 내가, 제가."],
+["N에 있다/없다","N ở đâu đó, có hoặc không có.","Nơi chốn + 에 + 있습니다/없습니다.","학생이 학교에 있습니다. = Học sinh ở trường.|책상 위에 책이 없습니다. = Trên bàn không có sách.","Ở yên một chỗ thì dùng 에.","Dùng 에서 với 있다. Đúng là 집에 있어요."],
+["N이/가 아닙니다","“Không phải là N”.","N + 이/가 + 아닙니다.","저는 선생님이 아닙니다. = Tôi không phải giáo viên.|이것은 우유가 아닙니다. = Đây không phải sữa.","아니다 luôn đi cùng 이/가.","Nói 학생 안 입니다. Đúng là 학생이 아닙니다."]]],
+["Sinh hoạt hằng ngày",[
+["V/A-ㅂ니다/습니다, -ㅂ니까/습니까?","Đuôi câu trang trọng ở hiện tại.","Bỏ 다. Không patchim + ㅂ니다, có patchim + 습니다. Gốc ㄹ: bỏ ㄹ + ㅂ니다.","학교에 갑니다. = Tôi đi đến trường.|밥을 먹습니까? = Bạn ăn cơm không?","가 → 갑, 먹 → 먹습.","만들습니다. Đúng là 만듭니다."],
+["N을/를","Đánh dấu tân ngữ (vật bị tác động).","Có patchim + 을, không có + 를.","빵을 먹습니다. = Tôi ăn bánh mì.|커피를 마십니다. = Tôi uống cà phê.","Làm cái gì? Cái gì đó gắn 을/를.","Dùng 을/를 trước 있다. Đúng là 시간이 있어요."],
+["N에서","Nơi diễn ra hành động.","Nơi chốn + 에서.","도서관에서 공부합니다. = Tôi học ở thư viện.|식당에서 밥을 먹습니다. = Tôi ăn ở nhà hàng.","Có hành động thì 에서, chỉ tồn tại thì 에.","학교에 공부해요. Đúng là 학교에서 공부해요."]]],
+["Ngày và thứ",[
+["Số Hán Hàn","일 이 삼 사 오 육 칠 팔 구 십. Dùng cho ngày, tháng, tiền, phút.","Tháng + 월, ngày + 일.","오월 오일 = ngày 5 tháng 5|유월, 시월 = tháng 6, tháng 10","Tháng 6 và 10 rụng patchim: 유월, 시월.","Viết 육월, 십월."],
+["N와/과","“Và”, nối hai danh từ.","Không patchim + 와, có patchim + 과.","사과와 우유 = táo và sữa|빵과 커피 = bánh mì và cà phê","Ngược với 은/는: có đáy thì 과.","Dùng nối hai động từ. Nối động từ dùng -고."],
+["Thời gian + 에","“Vào lúc”.","Thời gian + 에.","월요일에 학교에 갑니다. = Thứ Hai tôi đi học.|아침에 운동합니다. = Buổi sáng tôi tập thể dục.","Hôm qua, hôm nay, mai, bây giờ không cần 에.","오늘에, 어제에. Bỏ 에."]]],
+["Công việc trong ngày",[
+["Số thuần Hàn và giờ","하나 둘 셋 넷 … Giờ dùng số thuần Hàn, phút dùng Hán Hàn.","하나, 둘, 셋, 넷, 스물 → 한, 두, 세, 네, 스무 trước lượng từ.","두 시 십 분 = 2 giờ 10 phút|사과 세 개 = 3 quả táo","Giờ thuần, phút Hán.","이 시 (2 giờ). Đúng là 두 시."],
+["V/A-아/어요","Đuôi câu thân mật lịch sự, dùng nhiều nhất.","Nguyên âm ㅏ, ㅗ + 아요; còn lại + 어요; 하다 → 해요.","학교에 가요. = Tôi đi học.|밥을 먹어요. = Tôi ăn cơm.","ㅏ ㅗ đi với 아.","가아요, 하아요. Đúng là 가요, 해요."],
+["N에 가다/오다","Đi hoặc đến một nơi.","Nơi chốn + 에 + 가다/오다.","시장에 가요. = Tôi đi chợ.|우리 집에 와요. = Đến nhà tôi đi.","Đích đến gắn 에.","시장에서 가요 khi muốn nói đi đến chợ."],
+["안 V/A","Phủ định “không”.","안 đứng trước động từ. Động từ N하다: N + 안 + 해요.","안 가요. = Không đi.|공부 안 해요. = Không học.","안 chen giữa danh từ và 하다.","안 공부해요. Đúng là 공부 안 해요."]]],
+["Cuối tuần",[
+["V/A-았/었어요","Thì quá khứ.","ㅏ, ㅗ + 았; còn lại + 었; 하다 → 했.","어제 영화를 봤어요. = Hôm qua tôi đã xem phim.|밥을 먹었어요. = Tôi đã ăn cơm.","Lấy dạng 아/어, thêm ㅆ rồi 어요.","갔았어요. Đúng là 갔어요."],
+["N하고","“Và”, “cùng với”, dùng khi nói.","Gắn sau danh từ, không phân biệt patchim.","친구하고 영화를 봐요. = Xem phim với bạn.|빵하고 우유 = bánh mì và sữa","하고 gắn đâu cũng được.","Viết rời 친구 하고."],
+["V-(으)ㅂ시다","Rủ rê trang trọng: “chúng ta hãy”.","Không patchim + ㅂ시다, có patchim + 읍시다.","같이 갑시다. = Chúng ta cùng đi.|점심을 먹읍시다. = Ăn trưa nào.","시다 là rủ.","Dùng với người lớn tuổi hơn, nghe thiếu lễ phép."]]],
+["Mua hàng",[
+["N은/는 (so sánh)","Nhấn mạnh sự đối lập.","Có patchim + 은, không có + 는.","사과는 싸요. 배는 비싸요. = Táo thì rẻ, lê thì đắt.|오늘은 바빠요. = Hôm nay thì bận.","Hai vế trái ngược thì dùng 은/는.","Dùng 이/가 ở cả hai vế làm mất ý so sánh."],
+["V-고 싶다","“Muốn làm gì”.","Gốc động từ + 고 싶어요. Ngôi thứ ba dùng 고 싶어 하다.","옷을 사고 싶어요. = Tôi muốn mua áo.|한국에 가고 싶어요. = Tôi muốn đi Hàn.","싶 là thích làm.","Dùng với danh từ: 물 고 싶어요. Đúng là 물을 마시고 싶어요."]]],
+["Thức ăn",[
+["V/A-겠-","Ý định của người nói, hoặc phỏng đoán.","Gốc + 겠어요/겠습니다.","저는 비빔밥을 먹겠어요. = Tôi sẽ ăn cơm trộn.|맛있겠어요. = Chắc ngon lắm.","겠 là “sẽ” hoặc “chắc là”.","Dùng chỉ ý định của người thứ ba."],
+["V/A-지 않다","Phủ định, trang trọng hơn 안.","Gốc + 지 않아요.","맵지 않아요. = Không cay.|가지 않아요. = Không đi.","지 rồi mới 않.","Viết 지 안아요. Phải là 않."],
+["V-(으)세요","Yêu cầu lịch sự: “xin hãy”.","Không patchim + 세요, có patchim + 으세요.","여기 앉으세요. = Mời ngồi đây.|안녕히 가세요. = Đi mạnh giỏi.","먹다, 자다 có dạng riêng: 드세요, 주무세요.","먹으세요 với người lớn. Nên nói 드세요."]]],
+["Nhà cửa",[
+["N(으)로 (hướng)","“Về phía”.","Không patchim hoặc patchim ㄹ + 로, còn lại + 으로.","오른쪽으로 가세요. = Đi về bên phải.|교실로 오세요. = Hãy đến lớp.","ㄹ đi thẳng với 로.","교실으로. Đúng là 교실로."],
+["V-(으)ㄹ래요","Nói ý muốn hoặc hỏi ý người thân.","Không patchim + ㄹ래요, có patchim + 을래요.","커피 마실래요? = Uống cà phê không?|저는 집에 갈래요. = Tôi muốn về nhà.","래 như “nhé, không?”.","Dùng với cấp trên. Quá suồng sã."],
+["N도","“Cũng”.","Thay cho 은/는, 이/가, 을/를.","저도 학생이에요. = Tôi cũng là học sinh.|빵도 먹어요. = Ăn cả bánh mì.","도 đuổi các trợ từ kia đi.","저는도, 빵을도."]]],
+["Gia đình",[
+["N께서","Trợ từ chủ ngữ kính ngữ, thay 이/가.","Người kính trọng + 께서.","할머니께서 오세요. = Bà đến.|아버지께서 신문을 읽으세요. = Bố đọc báo.","께서 đi cặp với (으)시.","Dùng cho bản thân: 저께서."],
+["V/A-(으)시-","Kính trọng chủ thể hành động.","Không patchim + 시, có patchim + 으시. Hiện tại: (으)세요.","선생님이 가르치세요. = Thầy dạy.|부모님은 부산에 사세요. = Bố mẹ sống ở Busan.","Khen người khác thì thêm 시, nói mình thì không.","저는 가세요."]]],
+["Thời tiết",[
+["V/A-고","“Và”, “rồi”.","Gốc + 고.","날씨가 맑고 따뜻해요. = Trời trong và ấm.|밥을 먹고 커피를 마셔요. = Ăn cơm rồi uống cà phê.","고 không đổi theo patchim.","Dùng 하고 để nối động từ."],
+["N부터 N까지","“Từ … đến …” (thời gian).","Mốc đầu + 부터, mốc cuối + 까지.","아홉 시부터 다섯 시까지 = từ 9 giờ đến 5 giờ|월요일부터 금요일까지 = từ thứ Hai đến thứ Sáu","부터 bắt đầu, 까지 kết thúc.","Dùng 에서 cho giờ giấc."],
+["V/A-(으)ㄹ 거예요","Tương lai, dự định, phỏng đoán.","Không patchim + ㄹ 거예요, có patchim + 을 거예요.","내일 비가 올 거예요. = Mai chắc mưa.|주말에 책을 읽을 거예요. = Cuối tuần tôi sẽ đọc sách.","Đọc là [꺼예요], viết là 거예요.","Viết 꺼예요 hoặc viết liền 갈거예요."]]],
+["Điện thoại",[
+["N에게/한테/께","“Cho”, “tới” một người.","Văn viết 에게, văn nói 한테, kính ngữ 께.","친구한테 전화해요. = Gọi cho bạn.|선생님께 선물을 드려요. = Biếu quà cho thầy.","Người nhận thì 한테, nơi chốn thì 에.","학교한테."],
+["V/A-지만","“Nhưng”.","Gốc + 지만; quá khứ 았/었지만.","어렵지만 재미있어요. = Khó nhưng thú vị.|전화했지만 안 받았어요. = Đã gọi nhưng không nghe.","지만 giữ nguyên gốc.","어려워지만. Đúng là 어렵지만."],
+["V-(으)려고 하다","“Định làm”.","Không patchim hoặc ㄹ + 려고, có patchim + 으려고.","여행을 가려고 해요. = Tôi định đi du lịch.|책을 읽으려고 해요. = Tôi định đọc sách.","려고 là đang tính.","Chia thì ở vế trước: 갔으려고."]]],
+["Sinh nhật",[
+["V/A-아/어서","Vì nên; hoặc làm xong rồi (cùng mạch).","Dạng 아/어 + 서. Không thêm 았/었.","바빠서 못 갔어요. = Vì bận nên không đi được.|친구를 만나서 놀았어요. = Gặp bạn rồi đi chơi.","Trước 서 luôn ở dạng hiện tại.","갔어서. Không dùng với câu rủ hay mệnh lệnh."],
+["V-(으)ㄹ까요?","Rủ rê hoặc hỏi ý kiến.","Không patchim + ㄹ까요, có patchim + 을까요.","같이 갈까요? = Mình cùng đi nhé?|뭘 먹을까요? = Ăn gì đây?","까 là hỏi.","Trả lời lại bằng 을까요. Nên đáp 갑시다 hoặc 가요."],
+["못 V","“Không thể” do hoàn cảnh hay khả năng.","못 + động từ; N하다: N 못 해요.","술을 못 마셔요. = Tôi không uống được rượu.|수영 못 해요. = Tôi không biết bơi.","안 là không muốn, 못 là không được.","Dùng 못 với tính từ: 못 예뻐요."]]],
+["Sở thích",[
+["V-(으)ㄹ 수 있다/없다","“Có thể / không thể”.","Không patchim + ㄹ 수, có patchim + 을 수.","한국어를 할 수 있어요. = Tôi nói được tiếng Hàn.|지금 갈 수 없어요. = Bây giờ không đi được.","수 là “cách”: có cách hay hết cách.","Viết liền 할수있어요."]]],
+["Giao thông",[
+["N에서 N까지","“Từ nơi … đến nơi …”.","Điểm đi + 에서, điểm đến + 까지.","집에서 학교까지 걸어가요. = Đi bộ từ nhà đến trường.|서울에서 부산까지 = từ Seoul đến Busan","Nơi chốn 에서, thời gian 부터.","집부터 khi chỉ muốn nói điểm xuất phát đi đường."],
+["N(으)로 (phương tiện)","“Bằng”.","Như (으)로 chỉ hướng.","버스로 가요. = Đi bằng xe buýt.|지하철로 와요. = Đến bằng tàu điện ngầm.","Đi bộ là 걸어서.","걸어로."],
+["V-(으)러 가다/오다","Đi, đến để làm gì.","Không patchim hoặc ㄹ + 러, có patchim + 으러.","밥을 먹으러 가요. = Đi ăn cơm.|친구를 만나러 왔어요. = Đến để gặp bạn.","러 chỉ đi cùng 가다, 오다, 다니다.","공부하러 해요."]]]
+];
+// L: [từ vựng, ngoài đời (mỗi cấu trúc), cặp dễ nhầm, biến đổi/bất quy tắc, bẫy dịch [sai,đúng,vì sao], bài tập]
+// bài tập: "m|hỏi|đúng|sai|sai" trắc nghiệm · "f|hỏi|đáp án" điền · "o|nghĩa|câu đúng" xếp câu
+const L=[
+["이름=tên;학생=học sinh;선생님=giáo viên;사람=người;베트남=Việt Nam;한국=Hàn Quốc;회사원=nhân viên công ty;의사=bác sĩ;저=tôi;직업=nghề nghiệp",
+["Câu tự giới thiệu trong lớp, phỏng vấn, lần đầu gặp người lạ.","Giống “còn tôi thì…”, dùng để đặt đề tài cho câu."],
+"입니다 là kể, 입니까 là hỏi. Khi nói chuyện thân mật lịch sự dùng 이에요 (có patchim) / 예요 (không patchim).",
+"Danh từ + 입니다 không đổi hình. Chỉ cần chọn 은 hay 는 theo patchim của danh từ đứng trước.",
+["저는 이름은 민수입니다","제 이름은 민수입니다","“Tên của tôi” là 제 이름, không dịch “tôi tên là” theo thứ tự tiếng Việt."],
+["m|저___ 학생입니다.|는|은|를","m|선생님___ 한국 사람입니다.|은|는|에","f|Điền: 저는 베트남 사람___ (là)|입니다","o|Tôi là học sinh.|저는 학생입니다","m|Câu hỏi đúng là?|의사입니까?|의사입니다?|의사는까?"]],
+["학교=trường học;교실=lớp học;도서관=thư viện;책=sách;책상=bàn;의자=ghế;가방=cặp;연필=bút chì;화장실=nhà vệ sinh;식당=nhà ăn",
+["Chỉ đồ vật khi mua hàng, hỏi đường: “cái này, chỗ kia”.","Trả lời “ai?”, “cái gì?”, hoặc báo điều mới xuất hiện.","Hỏi đồ ở đâu, nhà vệ sinh ở đâu.","Đính chính khi người khác nói nhầm."],
+"은/는 vs 이/가: 은/는 nói về chủ đề đã biết, hoặc so sánh. 이/가 nhấn “chính cái này/người này”, hay thông tin mới. 누가 학생이에요? → 제가 학생이에요.",
+"저/나/너 + 가 → 제가/내가/네가. 이것이 → 이게, 이것은 → 이건 (khi nói).",
+["책상에 위 책이 있어요","책상 위에 책이 있어요","Tiếng Hàn đặt vị trí sau danh từ: “bàn - trên - ở”."],
+["m|도서관이 어디___ 있습니까?|에|를|하고","m|이것은 우유___ 아닙니다.|가|를|에","f|“Cái kia” (xa cả hai) là ___것|저","o|Trên bàn có sách.|책상 위에 책이 있습니다","m|나 + 가 thành?|내가|나가|저가"]],
+["밥=cơm;빵=bánh mì;커피=cà phê;신문=báo;음악=âm nhạc;친구=bạn bè;집=nhà;공원=công viên;영화=phim;물=nước",
+["Thuyết trình, thông báo, nói với khách hàng, cấp trên.","Cái gì bị ăn, uống, xem, mua thì gắn vào đó.","Nói “làm gì ở đâu”."],
+"에 vs 에서: 에 = điểm tồn tại hoặc đích đến (집에 있어요, 집에 가요). 에서 = sân khấu của hành động (집에서 자요).\n-아/어요 vs -ㅂ/습니다: cùng lịch sự, 습니다 trang trọng hơn.",
+"Bỏ 다 → xét patchim → 가 + ㅂ니다 = 갑니다; 먹 + 습니다 = 먹습니다. Bất quy tắc ㄹ: 살다 → 삽니다, 만들다 → 만듭니다.",
+["친구를 만나서에 공원","공원에서 친구를 만나요","Động từ luôn đứng cuối câu."],
+["m|식당___ 밥을 먹습니다.|에서|에|을","m|커피___ 마십니다.|를|을|에","f|살다 + ㅂ니다 =|삽니다","o|Tôi nghe nhạc ở nhà.|저는 집에서 음악을 듣습니다","m|먹다 ở dạng trang trọng?|먹습니다|먹ㅂ니다|먹입니다"]],
+["오늘=hôm nay;내일=ngày mai;어제=hôm qua;월요일=thứ Hai;금요일=thứ Sáu;주말=cuối tuần;생일=sinh nhật;아침=buổi sáng;저녁=buổi tối;달력=lịch",
+["Đọc ngày sinh, giá tiền, số điện thoại.","Liệt kê đồ cần mua, người đi cùng (hơi trang trọng).","Hẹn giờ, nói lịch."],
+"와/과 (văn viết) vs 하고 (văn nói): cùng nghĩa “và”.\n에 chỉ thời gian: không gắn vào 오늘, 어제, 내일, 지금.",
+"Ngày tháng: 2026년 12월 4일 = 이천이십육 년 십이 월 사 일. Đặc biệt: 6월 유월, 10월 시월.",
+["오늘에 학교에 갑니다","오늘 학교에 갑니다","오늘 đã là trạng từ thời gian."],
+["m|6월 đọc là?|유월|육월|여섯월","m|빵___ 커피|과|와|를","f|“Thứ Hai” là ___요일|월","o|Thứ Sáu tôi đi thư viện.|금요일에 도서관에 갑니다","m|Câu nào đúng?|내일 갑니다|내일에 갑니다|내일을 갑니다"]],
+["시장=chợ;병원=bệnh viện;은행=ngân hàng;운동=thể dục;공부=việc học;일=công việc;시=giờ;분=phút;오전=buổi sáng (AM);오후=buổi chiều",
+["Hỏi giờ, đếm đồ khi gọi món.","Đuôi dùng nhiều nhất trong giao tiếp hằng ngày.","Nói mình đang đi đâu.","Từ chối, nói mình không làm."],
+"안 vs 못: 안 = không làm (tự chọn). 못 = muốn mà không được. 술을 안 마셔요 (không uống) / 못 마셔요 (không uống được).\n-아/어요 vs -습니다: thân mật lịch sự vs trang trọng.",
+"Bỏ 다 → nguyên âm cuối ㅏ,ㅗ + 아요, khác + 어요 → rút gọn: 오아→와, 마시어→마셔.\nBất quy tắc: ㅂ 덥다→더워요; ㄷ 듣다→들어요; 르 모르다→몰라요; ㅡ 쓰다→써요, 바쁘다→바빠요; ㄹ 살다→살아요.",
+["저는 안 공부해요","저는 공부 안 해요","Động từ N + 하다: chen 안 vào giữa."],
+["m|3시 đọc là?|세 시|삼 시|셋 시","f|덥다 → -아/어요|더워요","f|듣다 → -아/어요|들어요","m|모르다 → ?|몰라요|모르아요|모러요","o|Tôi đi chợ.|저는 시장에 가요"]],
+["영화=phim;산=núi;바다=biển;쇼핑=mua sắm;여행=du lịch;청소=dọn dẹp;요리=nấu ăn;사진=ảnh;지난주=tuần trước;같이=cùng nhau",
+["Kể chuyện cuối tuần.","Nói đi cùng ai, mua gì và gì.","Rủ đồng nghiệp trong bối cảnh trang trọng."],
+"하고 vs 와/과: 하고 tự nhiên khi nói.\n-(으)ㅂ시다 vs -(으)ㄹ까요: ㅂ시다 là đề nghị dứt khoát, ㄹ까요 là hỏi ý.",
+"Lấy dạng 아/어 + ㅆ어요: 가→갔어요, 먹→먹었어요, 하→했어요. Bất quy tắc: 덥다→더웠어요, 듣다→들었어요, 모르다→몰랐어요, 쓰다→썼어요.",
+["어제 영화를 봐요","어제 영화를 봤어요","Tiếng Việt không cần “đã”, tiếng Hàn bắt buộc chia quá khứ."],
+["f|보다 → quá khứ -았어요 (rút gọn)|봤어요","m|하다 quá khứ?|했어요|하았어요|핬어요","m|친구___ 영화를 봤어요.|하고|에서|을","o|Hôm qua tôi đã ăn cơm.|어제 밥을 먹었어요","f|쓰다 → quá khứ|썼어요"]],
+["사과=táo;배=lê;우유=sữa;옷=quần áo;신발=giày;가게=cửa hàng;돈=tiền;원=won;값=giá;얼마=bao nhiêu",
+["Chê đắt chê rẻ, so hai món.","Nói thèm, muốn mua."],
+"은/는 so sánh vs 이/가 miêu tả: 사과는 싸요, 배는 비싸요.\n-고 싶다 (mình) vs -고 싶어 하다 (người khác).",
+"-고 싶다 gắn thẳng vào gốc, không xét patchim: 먹고 싶어요, 듣고 싶어요, 살고 싶어요.",
+["저는 새 옷 원해요","저는 새 옷을 사고 싶어요","“Muốn cái áo” phải nói rõ hành động: muốn MUA."],
+["m|사과___ 싸요. 배___ 비싸요. (so sánh)|는 / 는|를 / 를|에 / 에","f|가다 + muốn (-고 싶어요)|가고 싶어요","m|Người thứ ba muốn ăn?|먹고 싶어 해요|먹고 싶아요|먹어 싶어요","o|Tôi muốn uống cà phê.|저는 커피를 마시고 싶어요","m|“Bao nhiêu tiền?”|얼마예요?|어디예요?|누구예요?"]],
+["김치=kim chi;불고기=thịt bò xào;비빔밥=cơm trộn;냉면=mì lạnh;메뉴=thực đơn;주문=gọi món;맛=vị;매워요=cay;달아요=ngọt;물수건=khăn ướt",
+["Gọi món: “tôi sẽ dùng món này”.","Nói không cay, không thích một cách mềm mại.","Mời, nhờ lịch sự."],
+"안 + V vs V + 지 않다: cùng nghĩa, 지 않다 trang trọng hơn.\n-겠- vs -(으)ㄹ 거예요: 겠 quyết ngay lúc nói, ㄹ 거예요 là dự định.",
+"(으)세요: 앉다→앉으세요, 가다→가세요. Bất quy tắc: ㄹ 만들다→만드세요; ㄷ 듣다→들으세요; ㅂ 눕다→누우세요. Kính ngữ riêng: 먹다→드세요, 자다→주무세요.",
+["물 주세요를","물 주세요","주세요 đã là “cho tôi xin”, trợ từ đứng ngay sau danh từ: 물을 주세요."],
+["f|듣다 + (으)세요|들으세요","m|Mời người lớn ăn?|드세요|먹세요|먹아요","f|가다 + 지 않아요|가지 않아요","o|Cho tôi nước.|물을 주세요","m|Khi gọi món nói?|비빔밥을 먹겠어요|비빔밥에 먹겠어요|비빔밥을 먹었겠"]],
+["방=phòng;부엌=bếp;거실=phòng khách;침대=giường;창문=cửa sổ;문=cửa;냉장고=tủ lạnh;오른쪽=bên phải;왼쪽=bên trái;이사=chuyển nhà",
+["Chỉ đường cho taxi, hướng dẫn trong nhà.","Rủ bạn thân, nói ý thích lúc này.","Thêm ý “cũng”."],
+"(으)로 (hướng) vs 에 (đích): 학교로 가요 nhấn hướng, 학교에 가요 nhấn nơi đến.\n도 thay thế 은/는, 이/가, 을/를.",
+"Patchim ㄹ + 로: 교실로. ㄷ bất quy tắc: 걷다 + 을래요 → 걸을래요. ㄹ: 만들다 → 만들래요.",
+["저도는 가요","저도 가요","Không chồng 도 với 는."],
+["m|교실___ 가세요.|로|으로|를","f|“Tôi cũng” là 저___|도","m|마시다 + ㄹ래요?|마실래요|마시을래요|마셔래요","o|Hãy đi về bên phải.|오른쪽으로 가세요","m|Patchim ㄹ đi với?|로|으로|을로"]],
+["가족=gia đình;할아버지=ông;할머니=bà;아버지=bố;어머니=mẹ;형=anh (của nam);오빠=anh (của nữ);누나=chị (của nam);언니=chị (của nữ);동생=em",
+["Nói về ông bà, bố mẹ, thầy cô.","Tôn trọng người được nhắc tới."],
+"께서 vs 이/가: 께서 kính trọng hơn.\n시 nâng người làm hành động, không nâng bản thân.",
+"가다→가시다→가세요; 읽다→읽으세요. ㄹ: 살다→사세요. Từ riêng: 있다→계시다, 먹다→드시다, 자다→주무시다.",
+["할머니가 집에 있어요","할머니께서 집에 계세요","Người kính trọng thì “ở” là 계시다."],
+["m|Bà đang ở nhà: 할머니께서 집에 ___|계세요|있어요|있으세","f|살다 + (으)세요|사세요","m|Nữ gọi anh trai?|오빠|형|누나","o|Bố đọc báo.|아버지께서 신문을 읽으세요","m|Câu sai là?|저는 가세요|선생님이 가세요|어머니가 오세요"]],
+["날씨=thời tiết;봄=mùa xuân;여름=mùa hè;가을=mùa thu;겨울=mùa đông;비=mưa;눈=tuyết;바람=gió;덥다=nóng;춥다=lạnh",
+["Nối hai ý, hai việc.","Giờ làm việc, thời hạn.","Dự báo, kế hoạch."],
+"부터~까지 (thời gian) vs 에서~까지 (nơi chốn).\n-고 (liệt kê, thứ tự) vs -아/어서 (có liên hệ, nguyên nhân).",
+"(으)ㄹ 거예요: 가→갈, 먹→먹을. Bất quy tắc: ㅂ 춥다→추울 거예요; ㄷ 듣다→들을 거예요; ㄹ 살다→살 거예요.",
+["내일 비가 와요 거예요","내일 비가 올 거예요","“Sẽ” không phải một từ riêng, nó là đuôi gắn vào động từ."],
+["f|춥다 + (으)ㄹ 거예요|추울 거예요","m|9시___ 5시까지|부터|에서|하고","m|Trời trong VÀ ấm: 맑___ 따뜻해요|고|서|면","o|Mai trời sẽ mưa.|내일 비가 올 거예요","f|살다 + (으)ㄹ 거예요|살 거예요"]],
+["전화=điện thoại;번호=số;문자=tin nhắn;메시지=lời nhắn;약속=cuộc hẹn;통화=cuộc gọi;여보세요=a lô;연락=liên lạc;선물=quà;편지=thư",
+["Gửi, gọi, tặng cho ai.","Nói ý trái ngược.","Kể dự định."],
+"에게/한테 (người) vs 에 (vật, nơi): 친구한테 / 학교에.\n지만 (nhưng) vs 는데 (bối cảnh, nhẹ hơn).",
+"(으)려고: ㄷ 듣다→들으려고; ㅂ 돕다→도우려고; ㄹ 만들다→만들려고.",
+["친구를 전화해요","친구한테 전화해요","Tiếng Việt “gọi bạn”, tiếng Hàn là “gọi CHO bạn”."],
+["m|친구___ 전화해요.|한테|를|에서","f|듣다 + (으)려고 해요|들으려고 해요","m|Khó NHƯNG vui: 어렵___ 재미있어요|지만|고서|면서","o|Tôi định đi du lịch.|여행을 가려고 해요","m|Tặng quà cho thầy (kính)|선생님께|선생님에|선생님을"]],
+["생일=sinh nhật;파티=tiệc;케이크=bánh kem;꽃=hoa;초대=mời;축하=chúc mừng;술=rượu;수영=bơi;노래=bài hát;춤=điệu múa",
+["Giải thích lý do.","Rủ đi, hỏi ý.","Xin lỗi vì không làm được."],
+"-아/어서 vs -(으)니까: 서 không đi với mệnh lệnh, rủ rê, không chia 았. 니까 đi được: 비가 오니까 우산을 가져가세요.\n못 vs 안: không thể vs không làm.",
+"Theo dạng 아/어: 덥다→더워서, 듣다→들어서, 바쁘다→바빠서, 모르다→몰라서. (으)ㄹ까요: 듣다→들을까요, 만들다→만들까요.",
+["바빴어서 못 갔어요","바빠서 못 갔어요","Thì chỉ chia ở động từ cuối."],
+["m|비가 오___ 우산을 가져가세요.|니까|아서|지만","f|바쁘다 + 아/어서|바빠서","m|Không biết bơi?|수영을 못 해요|수영을 안 돼 해요|못 수영해요를","o|Mình cùng đi nhé?|같이 갈까요","f|모르다 + 아/어서|몰라서"]],
+["취미=sở thích;독서=đọc sách;등산=leo núi;게임=trò chơi;기타=đàn ghi ta;피아노=piano;축구=bóng đá;그림=tranh;한국어=tiếng Hàn;자주=thường xuyên",
+["Nói khả năng, xin phép."],
+"-(으)ㄹ 수 있다 vs 못: cùng nói khả năng, 수 없다 trang trọng hơn.\n-(으)ㄹ 줄 알다 là biết cách làm (kỹ năng).",
+"치다→칠 수 있어요; 읽다→읽을 수 있어요. ㄷ 걷다→걸을 수; ㅂ 돕다→도울 수; ㄹ 놀다→놀 수.",
+["저는 할 수 한국어 있어요","저는 한국어를 할 수 있어요","Tân ngữ đứng trước cả cụm động từ."],
+["f|걷다 + (으)ㄹ 수 있어요|걸을 수 있어요","m|읽다 + ?|읽을 수 있어요|읽ㄹ 수 있어요|읽는 수 있어요","f|놀다 + (으)ㄹ 수 없어요|놀 수 없어요","o|Tôi nói được tiếng Hàn.|한국어를 할 수 있어요","m|“Không thể đi”|갈 수 없어요|갈 수 아니에요|가 수 없어요"]],
+["버스=xe buýt;지하철=tàu điện ngầm;택시=taxi;기차=tàu hỏa;비행기=máy bay;역=ga;정류장=trạm;공항=sân bay;길=đường;걸어서=đi bộ",
+["Nói quãng đường đi.","Nói phương tiện.","Nói mục đích chuyến đi."],
+"(으)러 vs (으)려고: 러 chỉ đi với 가다/오다/다니다. 려고 đi với mọi động từ.\n에서~까지 vs 부터~까지.",
+"(으)러: ㄷ 듣다→들으러; ㅂ 돕다→도우러; ㄹ 놀다→놀러.",
+["버스를 타서 가요 학교","버스로 학교에 가요","“Đi bằng” dùng (으)로."],
+["m|지하철___ 가요.|로|으로|에서","f|놀다 + (으)러 와요|놀러 와요","m|집___ 학교까지|에서|에게|하고","o|Tôi đi ăn cơm.|밥을 먹으러 가요","m|Câu đúng?|한국어를 배우러 가요|한국어를 배우러 해요|한국어를 배우러 공부해요"]]
+];
+// Hội thoại phản xạ: [tên, [[câu đối phương, nghĩa, gợi ý, đáp án...]]]
+const TALK=[
+["Chào hỏi",[["안녕하세요?","Chào bạn","Chào lại","안녕하세요"],["이름이 뭐예요?","Bạn tên gì?","Tôi là Linh","저는 린이에요|제 이름은 린이에요"],["베트남 사람이에요?","Bạn là người Việt?","Vâng, tôi là người Việt","네 베트남 사람이에요"],["만나서 반가워요.","Rất vui được gặp","Tôi cũng rất vui","저도 반가워요|반갑습니다"]]],
+["Gọi món",[["어서 오세요. 뭐 드릴까요?","Mời vào. Dùng gì ạ?","Cho tôi cơm trộn","비빔밥 주세요|비빔밥 하나 주세요"],["음료수는요?","Đồ uống thì sao?","Cho tôi nước","물 주세요"],["맛있게 드세요.","Chúc ngon miệng","Cảm ơn","감사합니다|고맙습니다"]]],
+["Mua sắm",[["뭘 찾으세요?","Bạn tìm gì?","Tôi muốn mua áo","옷을 사고 싶어요"],["이거 어때요?","Cái này thế nào?","Bao nhiêu tiền?","얼마예요"],["만 원이에요.","10.000 won","Cho tôi cái này","이거 주세요"]]],
+["Hỏi đường",[["무엇을 도와드릴까요?","Tôi giúp gì được?","Nhà vệ sinh ở đâu?","화장실이 어디예요|화장실이 어디에 있어요"],["저쪽에 있어요.","Ở đằng kia","Cảm ơn","감사합니다|고맙습니다"]]],
+["Đi taxi",[["어디로 갈까요?","Đi đâu ạ?","Cho tôi đến ga Seoul","서울역으로 가 주세요|서울역에 가 주세요"],["다 왔어요.","Đến rồi","Bao nhiêu tiền?","얼마예요"]]]
+];
+
+const NUMW={'한':'một (số thuần Hàn)','두':'hai (số thuần Hàn)','세':'ba (số thuần Hàn)','네':'bốn / vâng','아홉':'chín','다섯':'năm','십':'mười (Hán Hàn)','오':'năm (Hán Hàn)','오월':'tháng 5','오일':'ngày 5','유월':'tháng 6','시월':'tháng 10','개':'cái, quả (lượng từ)','새':'mới','이름':'tên'};
+const VERBS="가다,가,đi|오다,와,đến|보다,봐,xem|먹다,먹어,ăn|마시다,마셔,uống|하다,해,làm|공부하다,공부해,học|운동하다,운동해,tập thể dục|전화하다,전화해,gọi điện|일하다,일해,làm việc|좋아하다,좋아해,thích|사다,사,mua|자다,자,ngủ|만나다,만나,gặp|읽다,읽어,đọc|앉다,앉아,ngồi|있다,있어,có, ở|없다,없어,không có|좋다,좋아,tốt|싸다,싸,rẻ|비싸다,비싸,đắt|바쁘다,바빠,bận|맛있다,맛있어,ngon|재미있다,재미있어,thú vị|맵다,매워,cay|덥다,더워,nóng|춥다,추워,lạnh|어렵다,어려워,khó|쉽다,쉬워,dễ|듣다,들어,nghe|쓰다,써,viết|살다,살아,sống|만들다,만들어,làm ra|배우다,배워,học|가르치다,가르쳐,dạy|주다,줘,cho|받다,받아,nhận|맑다,맑아,trong, quang|따뜻하다,따뜻해,ấm|예쁘다,예뻐,đẹp|크다,커,to|작다,작아,nhỏ|많다,많아,nhiều".split('|').map(x=>{const[d,a,...m]=x.split(',');return{d,a,m:m.join(',')}});
+const split_=c=>{const n=c.charCodeAt(0)-0xAC00;return{base:n-n%28,j:n%28}};
+const addJ=(s,j)=>s.slice(0,-1)+String.fromCharCode(0xAC00+split_(s.at(-1)).base+j);
+const FORMS={};
+function put(f,v,note){(FORMS[f]=FORMS[f]||{v,note})}
+VERBS.forEach(v=>{const s=v.d.slice(0,-1),j=split_(s.at(-1)).j,L=j===8,open=!j;
+ const bieup=j===17&&/워$/.test(v.a),digeut=v.d==='듣다';
+ const eu=bieup?addJ(s,0)+'우':digeut?'들으':(open||L)?s:s+'으';
+ const si=L?addJ(s,0):eu;
+ const mod=n=>bieup?addJ(eu,n):digeut?'들'+(n===8?'을':'은'):open||L?addJ(s,n):s+(n===8?'을':'은');
+ const past=addJ(v.a,20);
+ put(v.d,v,'nguyên thể');
+ put(v.a+'요',v,'-아/어요: hiện tại, lịch sự thân mật');put(v.a,v,'-아/어: thân mật');
+ put(v.a+'서',v,'-아/어서: vì nên, rồi');
+ put(past+'어요',v,'-았/었어요: quá khứ');put(past+'습니다',v,'-았/었습니다: quá khứ trang trọng');put(past+'지만',v,'-았/었지만: đã … nhưng');
+ const f=(open||L)?addJ(s,17):s+'습';
+ put(f+(open||L?'니다':'니다'),v,'-ㅂ/습니다: hiện tại trang trọng');put(f+'니까',v,'-ㅂ/습니까: câu hỏi trang trọng');
+ [['고','và, rồi'],['지만','nhưng'],['지','dùng trước 않다'],['겠어요','-겠: sẽ, chắc là'],['겠습니다','-겠: sẽ (trang trọng)']].forEach(([e,n])=>put(s+e,v,'-'+e+': '+n));
+ put(si+'세요',v,'-(으)세요: yêu cầu hoặc kính ngữ');put(eu+'러',v,'-(으)러: để (đi, đến)');put(eu+'려고',v,'-(으)려고: định');put(eu+'면',v,'-(으)면: nếu');
+ const r=mod(8);put(r,v,'-(으)ㄹ: dùng trước 거예요, 수');put(r+'까요',v,'-(으)ㄹ까요: rủ, hỏi ý');put(r+'래요',v,'-(으)ㄹ래요: muốn');
+});
+Object.assign(FORMS,{'싶어요':{v:{d:'싶다',m:'muốn'},note:'đi sau -고'},'않아요':{v:{d:'않다',m:'không'},note:'đi sau -지'},'아닙니다':{v:{d:'아니다',m:'không phải'},note:'trang trọng'},'아니에요':{v:{d:'아니다',m:'không phải'},note:'thân mật lịch sự'}});
+const NOUNS={'저':'tôi','나':'tôi','우리':'chúng tôi','이것':'cái này','그것':'cái đó','저것':'cái kia','여기':'đây','거기':'đó','저기':'kia','한국':'Hàn Quốc','베트남':'Việt Nam','한국어':'tiếng Hàn','사람':'người','영화':'phim','빵':'bánh mì','우유':'sữa','사과':'táo','옷':'quần áo','버스':'xe buýt','지하철':'tàu điện ngầm','서울':'Seoul','부산':'Busan','날씨':'thời tiết','비':'mưa','여행':'du lịch','선물':'quà','아버지':'bố','어머니':'mẹ','할머니':'bà','부모님':'bố mẹ','월요일':'thứ Hai','금요일':'thứ Sáu','책상':'bàn','위':'trên','교실':'lớp học','음악':'âm nhạc','운동':'thể thao','수영':'bơi','술':'rượu','비빔밥':'cơm trộn','신문':'báo','점심':'bữa trưa','시간':'thời gian','민수':'Minsu (tên)'};
+const ADV={'안':'phủ định: không','못':'phủ định: không thể','같이':'cùng nhau','아주':'rất','너무':'quá','정말':'thật sự','오늘':'hôm nay','어제':'hôm qua','내일':'ngày mai','지금':'bây giờ','네':'vâng','뭘':'cái gì (làm tân ngữ)','수':'cách, khả năng (-(으)ㄹ 수)','거예요':'đi sau -(으)ㄹ: sẽ','이':'này','그':'đó'};
+const PART=[['에서','Nơi diễn ra hành động / từ'],['에게','Người nhận'],['한테','Người nhận'],['께서','Chủ ngữ (kính ngữ)'],['부터','Từ (thời gian)'],['까지','Đến'],['하고','Và, cùng với'],['으로','Hướng / phương tiện'],['로','Hướng / phương tiện'],['은','Chủ đề'],['는','Chủ đề'],['이','Chủ ngữ'],['가','Chủ ngữ'],['을','Tân ngữ'],['를','Tân ngữ'],['에','Thời gian / nơi chốn'],['와','Và'],['과','Và'],['도','Cũng'],['만','Chỉ'],['께','Người nhận (kính ngữ)'],['의','Sở hữu']];
+function analyze(text,dict){const N=Object.assign({},NOUNS,dict);const noun=w=>w==='제'?'tôi (저 + 가)':w==='내'?'tôi (나 + 가)':N[w];
+ return text.replace(/[.,!?~"“”]/g,' ').split(/\s+/).filter(Boolean).map(w=>{
+  if(FORMS[w]){const{v,note}=FORMS[w];return[w,'Vị ngữ',`${v.d} (${v.m}) · ${note}`]}
+  if(ADV[w])return[w,'Trạng từ / từ đi kèm',ADV[w]];
+  if(N[w])return[w,'Danh từ',N[w]];
+  const c=w.match(/^(.+?)(입니다|입니까|이에요|예요)$/);if(c)return[w,'Vị ngữ “là”',`${c[1]} (${noun(c[1])||'chưa có nghĩa'}) + ${c[2]}`];
+  for(const[p,r]of PART){if(w.endsWith(p)&&w.length>p.length){const s=w.slice(0,-p.length);if(noun(s))return[w,r,`${s} (${noun(s)}) + trợ từ ${p}`]}}
+  for(const[p,r]of PART){if(w.endsWith(p)&&w.length>p.length)return[w,r+' (đoán)',`${w.slice(0,-p.length)} (chưa có trong từ điển) + ${p}`]}
+  return[w,'Chưa nhận ra','Thêm từ này ở tab Tra cứu rồi thử lại.']})}
+const $=s=>document.querySelector(s);
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const box=(c,...k)=>{const d=el('div',null,c);d.append(...k);return d};
+const btn=(t,f,c)=>{const b=el('button',t,c);b.type='button';b.onclick=f;return b};
+const pairs=s=>s.split(';').map(p=>p.split('='));
+const words=L.flatMap((l,i)=>pairs(l[0]).map(([k,v])=>({k,v,t:`Bài ${i+1}: ${G[i][0]}`})));
+let S={xp:0,cards:{},days:{},mine:[],done:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.hq||'{}'))}catch(e){}
+const save=()=>{try{localStorage.hq=JSON.stringify(S)}catch(e){}window.onsave&&window.onsave()};
+const all=()=>words.concat(S.mine||[]);
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.toLocaleDateString('sv')};
+function gain(x){S.xp+=x;S.days[day()]=(S.days[day()]||0)+1;save();stats()}
+const STAGE=[[0,'Hạt giống'],[100,'Nảy mầm'],[300,'Vươn thân'],[600,'Đâm cành'],[1000,'Ra lá'],[1500,'Kết trái']];
+function stats(){let s=0,i=S.days[day()]?0:-1;while(S.days[day(i)]){s++;i--}
+ const n=STAGE.filter(a=>S.xp>=a[0]).length-1,nx=STAGE[n+1];
+ $('#stage').textContent=STAGE[n][1];$('#need').textContent=nx?`Còn ${nx[0]-S.xp} XP để đạt ${nx[1]} · ${S.xp} XP`:`${S.xp} XP`;
+ $('#xpbar').style.width=(nx?(S.xp-STAGE[n][0])/(nx[0]-STAGE[n][0])*100:100)+'%';
+ $('#steps').replaceChildren(...STAGE.map((a,j)=>el('span',a[1],j<=n?'got':'')));
+ $('#streak').textContent=s;
+ const mon=-((new Date().getDay()+6)%7);$('#week').replaceChildren(...['T2','T3','T4','T5','T6','T7','CN'].map((t,j)=>el('span',t,S.days[day(mon+j)]?'got':mon+j===0?'now':'')));
+ $('#tree').style.setProperty('--g',.35+n*.13)}
+function speak(t){if(!window.speechSynthesis){alertMsg('Trình duyệt không hỗ trợ đọc.');return}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function alertMsg(t){$('#toast').textContent=t;setTimeout(()=>$('#toast').textContent='',4000)}
+const shuf=a=>{a=a.slice();for(let i=a.length;i>1;i--){const j=Math.random()*i|0;[a[i-1],a[j]]=[a[j],a[i-1]]}return a};
+const norm=s=>s.replace(/[\s.,?!~]/g,'');
+// ---- điều hướng
+const NAV={home:'home',path:'path',learn:'path',test:'test',gram:'gram',tools:'tools',ana:'tools',talk:'tools',find:'tools',num:'tools'};
+function tab(t){Object.keys(NAV).forEach(i=>$('#'+i).hidden=i!==t);document.querySelectorAll('nav button').forEach(b=>b.className=b.dataset.t===NAV[t]?'on':'');clearInterval(timer);if(t==='home')home();if(t==='path')path();scrollTo(0,0)}
+function home(){const d=all().filter(w=>S.cards[w.k]&&S.cards[w.k].due<=day()).length;$('#due2').textContent=d?`${d} thẻ đến hạn ôn`:'Chọn một chặng để bắt đầu'}
+// ---- lộ trình
+const lessonName=i=>`Bài ${i+1}: ${G[i][0]}`;
+function path(){$('#road').replaceChildren(...G.map((l,i)=>{const w=all().filter(w=>w.t===lessonName(i)),n=w.filter(w=>S.cards[w.k]&&S.cards[w.k].n>0).length,sc=S.done[i];
+ const card=box('stop',el('small',sc!=null?`Bài tập: ${sc}%`:'Chưa làm bài tập'),el('h3',l[0]),el('div',`${n}/${w.length} từ đã nhớ`,'mut'),box('row',btn('Học liệu',()=>openGram(i)),btn('Flashcard',()=>openCards(lessonName(i)),'pri'),btn('Luyện tập',()=>quiz('#pq',L[i][5],`Luyện tập bài ${i+1}`,i,w))));
+ return box('node'+(sc>=70?' pass':''),el('b',String(i+1).padStart(2,'0')),card)}))}
+// ---- flashcard
+let cur,flip=false,rev=false,extra=null;
+const pool=()=>all().filter(w=>!$('#topic').value||w.t===$('#topic').value);
+function topics(){const v=$('#topic').value;$('#topic').replaceChildren(new Option('Tất cả bài',''),...[...new Set(all().map(w=>w.t))].map(t=>new Option(t,t)));$('#topic').value=v}
+function openCards(t){$('#topic').value=t;extra=null;next();tab('learn')}
+function next(){const due=pool().filter(w=>!S.cards[w.k]||S.cards[w.k].due<=day());cur=extra?extra.shift():due[0];flip=false;
+ $('#due').textContent=extra?`Ôn thêm: còn ${extra.length+(cur?1:0)} thẻ`:`Cần ôn: ${due.length} thẻ`;if(!cur)extra=null;$('#more').hidden=!!cur;$('#say').hidden=!cur;show()}
+function show(){const f=$('#face');$('#grade').hidden=!(cur&&flip);f.classList.toggle('back',flip);if(!cur){f.textContent='Xong rồi! 잘했어요';return}f.textContent=flip?(rev?cur.k:cur.v):(rev?cur.v:cur.k)}
+function grade(g){if(!cur)return;const c=S.cards[cur.k]||{n:0};c.n=g==0?0:g==1?Math.max(1,c.n):Math.max(1,c.n*2);c.due=day(c.n);c.at=Date.now();S.cards[cur.k]=c;if(extra&&g==0)extra.push(cur);gain([2,5,10][g]);next()}
+// ---- bài tập
+let timer;
+function quiz(target,qs,title,lesson,vocab,limit){clearInterval(timer);const T=$(target);let list=shuf(qs).map(q=>q.split('|'));
+ if(vocab){const v=shuf(vocab).slice(0,4);if(v.length===4)list.push(['x',v])}
+ if(limit)list=list.slice(0,limit);let i=0,ok=0;const wrong=[];
+ const step=()=>{const q=list[i];T.replaceChildren();
+  if(!q){const p=Math.round(ok/list.length*100);if(lesson!=null){S.done[lesson]=Math.max(p,S.done[lesson]||0);save();path()}
+   if(title.startsWith('Đề')){S.done[title]=p;save()}
+   const lv=p>=85?'Vững. Có thể chuyển sang mức cao hơn.':p>=60?'Đạt. Xem lại các câu sai.':'Cần học lại phần học liệu trước.';
+   T.append(el('h3',`${title}: ${ok}/${list.length} câu đúng (${p}%)`),el('p',lv),...wrong.map(w=>el('div',w,'note')),btn('Làm lại',()=>quiz(target,qs,title,lesson,vocab,limit),'pri'));return}
+  T.append(el('small',`${title} · câu ${i+1}/${list.length}`));const fb=box('fb');
+  const end=(good,ans)=>{if(T.dataset.lock)return;T.dataset.lock=1;if(good){ok++;gain(5)}else wrong.push(`${q[0]==='x'?'Nối từ':q[1]} → ${ans}`);
+   fb.replaceChildren(el('b',good?'Đúng rồi!':'Chưa đúng. Đáp án: '+ans,good?'good':'bad'),btn('Câu tiếp',()=>{i++;step()},'pri'))};
+  delete T.dataset.lock;
+  if(q[0]==='m'||q[0]==='l'){if(q[0]==='l'){T.append(el('h3','Nghe và chọn câu đúng'),btn('Phát câu',()=>speak(q[1])))}else T.append(el('h3',q[1],'ko'));
+   T.append(box('opts',...shuf(q.slice(2)).map(o=>btn(o,()=>end(o===q[2],q[2])))))}
+  else if(q[0]==='f'){const inp=el('input');inp.setAttribute('aria-label','Đáp án');const f=el('form',null,'row');f.append(inp,el('button','Kiểm tra','pri'));f.onsubmit=e=>{e.preventDefault();if(inp.value.trim())end(norm(inp.value)===norm(q[2]),q[2])};T.append(el('h3',q[1],'ko'),f)}
+  else if(q[0]==='o'){const out=box('slot ko'),src=box('row');const w=q[2].split(' ');let s=shuf(w);if(s.join()===w.join())s.reverse();
+   s.forEach(x=>{const b=btn(x,()=>{(b.parentNode===src?out:src).append(b);if(!src.children.length)end([...out.children].map(c=>c.textContent).join(' ')===q[2],q[2])},'ko');src.append(b)});T.append(el('h3','Xếp thành câu: '+q[1]),out,src)}
+  else{const v=q[1];let sel=null,left=v.length,miss=false;const A=box('opts'),B=box('opts');
+   v.forEach(w=>A.append(btn(w.k,e=>{A.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');sel={w,b:e.target}},'ko')));
+   shuf(v).forEach(w=>B.append(btn(w.v,e=>{if(!sel)return;if(sel.w===w){sel.b.disabled=e.target.disabled=true;sel=null;if(!--left)end(!miss,'nối đúng ngay lần đầu')}else miss=true})));
+   T.append(el('h3','Nối từ với nghĩa'),box('two',A,B))}
+  T.append(fb)};
+ step();T.scrollIntoView({behavior:'smooth'})}
+function exam(kind){const rng=kind==='mid'?[0,7]:kind==='end'?[7,15]:[0,15];
+ const ls=L.slice(...rng);let qs=ls.flatMap(l=>shuf(l[5]).slice(0,kind==='level'?1:2));
+ const lis=shuf(G.slice(...rng).flatMap(g=>g[1].map(p=>p[3].split('|')[0].split(' = ')))).slice(0,8);
+ for(let i=0;i<4;i++)qs.push(['l',lis[i][0],lis[i][0],lis[i+4][0]].join('|'));
+ for(let i=0;i<4;i++)qs.push(['m',lis[i][0]+' nghĩa là?',lis[i][1],lis[(i+1)%8][1],lis[(i+5)%8][1]].join('|'));
+ const name={level:'Đề xếp trình độ',mid:'Đề giữa khóa (bài 1–7)',end:'Đề cuối khóa (bài 8–15)'}[kind];quiz('#tq',qs,name,null,null,20)}
+// ---- học liệu
+function openGram(i){$('#lesson').value=i;gram();tab('gram')}
+function breakdown(s){return analyze(s,dictNow()).map(([w,r,d])=>box('chip',el('b',w,'ko'),el('em',r),el('span',d)))}
+const dictNow=()=>{const d=Object.assign({},NUMW);all().forEach(w=>{if(!FORMS[w.k])d[w.k]=w.v});return d};
+function gram(){const i=+$('#lesson').value,l=L[i];const T=$('#points');T.replaceChildren();
+ G[i][1].forEach(([t,u,f,x,m,err],j)=>{const d=el('details');if(!j)d.open=true;d.append(el('summary',t,'ko'),el('h4','Dùng để làm gì'),el('p',u+' '+(l[1][j]||'')),el('h4','Cách biến đổi'),el('p',(t.includes('V')?'Bỏ 다 → xét nguyên âm / patchim → ghép đuôi. ':'')+f),el('h4','Ví dụ và bóc tách câu'));
+  x.split('|').forEach(e=>{const[k,v]=e.split(' = ');const det=el('details',null,'ex');det.append(el('summary',`${k}  ·  ${v||''}`,'ko'),btn('Nghe',()=>speak(k)),box('chips',...breakdown(k)));d.append(det)});
+  d.append(box('note',el('b','Mẹo nhớ: '),el('span',m)),box('note warn',el('b','Lỗi hay mắc: '),el('span',err)));T.append(d)});
+ const sec=(h,...k)=>T.append(box('panel',el('h3',h),...k));
+ sec('So sánh cặp dễ nhầm',...l[2].split('\n').map(x=>el('p',x)));
+ sec('Biến đổi và bất quy tắc',...l[3].split('\n').map(x=>el('p',x)));
+ sec('Bẫy dịch từng chữ',el('p','Sai: '+l[4][0],'bad ko'),el('p','Đúng: '+l[4][1],'good ko'),el('p',l[4][2]));
+ sec('Từ vựng của bài',box('chips',...pairs(l[0]).map(([k,v])=>btn(`${k} · ${v}`,()=>speak(k)))));
+ T.append(btn('Làm bài tập bài này',()=>quiz('#gq',l[5],`Luyện tập bài ${i+1}`,i,all().filter(w=>w.t===lessonName(i))),'pri'));$('#gq').replaceChildren()}
+// ---- luyện nói phản xạ
+let sc=0,turn=0,level=0,rec;
+function talk(){clearInterval(timer);const[name,t]=TALK[sc],T=$('#tk');T.replaceChildren();const q=t[turn];
+ if(!q){T.append(el('h3','Hoàn thành tình huống '+name),btn('Nói lại từ đầu',()=>{turn=0;talk()},'pri'));return}
+ const[ko,vi,hint,ans]=q,answers=ans.split('|');let left=10;const clock=el('div','Bấm “Nghe câu hỏi” để bắt đầu 10 giây','mut'),out=el('div',null,'fb');
+ const check=said=>{clearInterval(timer);const h=norm(said),best=answers.find(a=>norm(a)===h);
+  const a=best||answers[0],mark=el('p',null,'ko');[...a].forEach(c=>mark.append(el('span',c,/\s/.test(c)||h.includes(c)?'good':'bad')));
+  out.replaceChildren(el('p','Máy nghe được: '+said,'ko'),el('b',best?'Chính xác!':'Chưa khớp. Câu mẫu:'),mark,btn('Nghe mẫu',()=>speak(a)),btn('Câu tiếp',()=>{turn++;talk()},'pri'));if(best)gain(8)};
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const mic=btn('Bấm để nói',()=>{if(!R){out.textContent='Trình duyệt này không nhận giọng nói. Hãy gõ câu trả lời.';return}
+  rec&&rec.abort();rec=new R();rec.lang='ko-KR';rec.onresult=e=>check(e.results[0][0].transcript);rec.onerror=e=>out.textContent=`Không dùng được micro (${e.error}). Hãy cho phép micro trên web GitHub, hoặc gõ câu trả lời.`;try{rec.start();out.textContent='Đang nghe…'}catch(e){out.textContent='Không mở được micro. Hãy gõ câu trả lời.'}},'pri');
+ const inp=el('input');inp.placeholder='Hoặc gõ tiếng Hàn';inp.setAttribute('aria-label','Câu trả lời');const f=el('form',null,'row');f.append(inp,el('button','Gửi'));f.onsubmit=e=>{e.preventDefault();inp.value&&check(inp.value)};
+ const help=level===0?`Câu mẫu: ${answers[0]}`:level===1?`Gợi ý: ${hint}`:'Tự trả lời, không gợi ý.';
+ T.append(box('bubble',el('b',ko,'ko'),el('div',level<2?vi:'','mut')),btn('Nghe câu hỏi',()=>{speak(ko);clearInterval(timer);left=10;timer=setInterval(()=>{clock.textContent=--left>0?`Còn ${left} giây`:'Hết giờ. Câu mẫu: '+answers[0];if(left<=0)clearInterval(timer)},1000)}),clock,el('div',help,'ko'),mic,f,out)}
+// ---- tra cứu, phân tích
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').normalize('NFC');
+function find(){const q=plain($('#q').value.trim());$('#res').replaceChildren(...all().filter(w=>plain(w.k+' '+w.v).includes(q)).slice(0,40).map(w=>box('item',el('span',w.k+' · '+w.v),btn('Nghe',()=>speak(w.k)))));if(!$('#res').children.length)$('#res').textContent='Chưa có từ này. Bạn có thể thêm ở bên dưới.'}
+function runAna(){const o=analyze($('#at').value,dictNow());$('#aout').replaceChildren(...o.map(([w,r,d])=>box('chip',el('b',w,'ko'),el('em',r),el('span',d))));if(!o.length)$('#aout').textContent='Hãy nhập một câu tiếng Hàn.'}
+function sino(n){if(n===0)return'영';const D=['','일','이','삼','사','오','육','칠','팔','구'],four=x=>[[1000,'천'],[100,'백'],[10,'십'],[1,'']].map(([p,u])=>{const d=Math.floor(x/p)%10;return d?(d===1&&u?'':D[d])+u:''}).join('');
+ const parts=[];[[1e8,'억'],[1e4,'만'],[1,'']].forEach(([p,u])=>{const x=Math.floor(n/p)%(p===1e8?10000:10000);if(x)parts.push((x===1&&u==='만'?'':four(x))+u)});return parts.join(' ')}
+function native(n){if(n<1||n>99)return null;const o=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'],t=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];return t[Math.floor(n/10)]+o[n%10]}
+function counter(s){return s==='스물'?'스무':s.replace(/하나$/,'한').replace(/둘$/,'두').replace(/셋$/,'세').replace(/넷$/,'네')}
+function num(){const v=$('#n').value,n=Number(v),o=$('#nout');if(v===''||!Number.isInteger(n)||n<0||n>999999999999){o.textContent='Nhập số nguyên từ 0 đến 999.999.999.999.';return}
+ const a=sino(n),b=native(n);o.replaceChildren(...[['Hán Hàn',a],['Thuần Hàn',b||'chỉ dùng cho 1–99'],['Trước lượng từ',b?counter(b):'dùng Hán Hàn khi số lớn']].map(([l,x],i)=>{const d=document.createElement('div');d.className='item';const s=document.createElement('span');s.textContent=l+': '+x;d.append(s);if(i===0||b){const k=document.createElement('button');k.textContent='Nghe';k.onclick=()=>speak(x);d.append(k)}return d}))}
+$('#n').oninput=num;
+$('#cnt').innerHTML='<tr><th>Từ</th><th>Dùng cho</th><th>Ví dụ</th></tr>'+[['개','đồ vật','사과 두 개'],['명','người','학생 세 명'],['분','người (kính ngữ)','손님 한 분'],['마리','con vật','고양이 네 마리'],['권','sách, vở','책 다섯 권'],['잔','cốc, ly','커피 한 잔'],['병','chai','물 두 병'],['장','vật mỏng, vé','표 세 장'],['대','xe, máy','차 한 대'],['살','tuổi','스무 살'],['시 / 분','giờ / phút','두 시 십 분'],['원','tiền won','오천 원']].map(r=>'<tr><td class="ko">'+r.join('</td><td>')+'</td></tr>').join('');
+const COL=['#e8603f','#ffbf47','#4fae7c','#5b66c9'];
+document.querySelectorAll('[data-art]').forEach((d,i)=>{const t=d.dataset.art,c=COL[i%4],c2=COL[(i+1)%4],c3=COL[(i+2)%4];
+ d.innerHTML=`<svg viewBox="0 0 240 150" aria-hidden="true"><path d="M5 120C60 40 130 170 235 45" fill="none" stroke="${c2}" stroke-width="9" stroke-linecap="round"/><circle cx="38" cy="38" r="17" fill="${c3}"/><circle cx="207" cy="112" r="11" fill="${c}"/><g transform="rotate(-7 120 75)"><rect x="62" y="34" width="116" height="84" rx="16" fill="${c}"/><text x="120" y="90" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Noto Sans KR,sans-serif">${t}</text></g></svg>`});
+$('#ng').textContent=G.reduce((a,g)=>a+g[1].length,0);$('#nw').textContent=words.length;
+G.forEach((l,i)=>{$('#lesson').add(new Option(lessonName(i),i));$('#al').add(new Option(lessonName(i),lessonName(i)))});
+TALK.forEach((t,i)=>$('#sc').add(new Option(t[0],i)));
+$('#lesson').onchange=gram;$('#sc').onchange=e=>{sc=+e.target.value;turn=0;talk()};$('#lv').onchange=e=>{level=+e.target.value;talk()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab(b.dataset.go);if(b.dataset.go==='talk')talk()});
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>exam(b.dataset.ex));
+$('#face').onclick=()=>{if(cur){flip=!flip;show()}};$('#say').onclick=()=>cur&&speak(cur.k);
+$('#grade').onclick=e=>{const g=e.target.dataset.g;if(g!==undefined)grade(+g)};
+$('#more').onclick=()=>{extra=pool().slice();next()};$('#topic').onchange=()=>{extra=null;next()};
+$('#dir').onclick=()=>{rev=!rev;$('#dir').textContent=rev?'Việt → Hàn':'Hàn → Việt';flip=false;show()};
+$('#q').oninput=find;$('#af').onsubmit=e=>{e.preventDefault();runAna()};
+$('#addb').onclick=()=>{let n=0;$('#bulk').value.split('\n').forEach(r=>{const[k,...v]=r.split(/[=\t]/).map(s=>s.trim());if(k&&v[0]&&!all().some(w=>w.k===k)){S.mine.push({k,v:v.join(' '),t:$('#al').value});n++}});save();topics();find();next();alertMsg(n?`Đã thêm ${n} từ.`:'Chưa thêm được từ nào. Kiểm tra dạng “từ = nghĩa” hoặc từ đã có.');if(n)$('#bulk').value=''};
+S.done=S.done||{};topics();stats();next();find();num();gram();runAna();path();tab('home');
+</script>
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/13.4.0/firebase-";
+const box=document.getElementById('acc'),info=document.getElementById('accmsg'),inB=document.getElementById('login'),outB=document.getElementById('logout');
+box.hidden=false;
+try{
+const [{initializeApp},A,F]=await Promise.all([import(V+"app.js"),import(V+"auth.js"),import(V+"firestore.js")]);
+const app=initializeApp({apiKey:"AIzaSyCGy8-xY8oC2W462YjC6BBtb4VlcgGwkRU",authDomain:"tieng-ca2bf.firebaseapp.com",projectId:"tieng-ca2bf",storageBucket:"tieng-ca2bf.firebasestorage.app",messagingSenderId:"157019439206",appId:"1:157019439206:web:30ad141824a130476d6da7",measurementId:"G-HLVFTLYS3G"});
+import(V+"analytics.js").then(m=>m.getAnalytics(app)).catch(()=>{});
+const auth=A.getAuth(app),db=F.getFirestore(app);
+let user=null,timer,unsub=[];
+const fail=e=>info.textContent='Chưa đồng bộ được ('+(e.code||e.message)+'). Xem README.';
+function merge(a,b){const m={xp:Math.max(a.xp||0,b.xp||0),cards:{...a.cards},days:{...a.days},mine:[...(a.mine||[])],owner:user.uid};
+ for(const[k,c]of Object.entries(b.cards||{}))if(!m.cards[k]||(c.at||0)>(m.cards[k].at||0))m.cards[k]=c;
+ for(const[d,n]of Object.entries(b.days||{}))m.days[d]=Math.max(n,m.days[d]||0);
+ m.done={...a.done};for(const[k,v]of Object.entries(b.done||{}))m.done[k]=Math.max(v,m.done[k]||0);
+ for(const w of b.mine||[])if(!m.mine.some(x=>x.k===w.k&&x.v===w.v))m.mine.push(w);return m}
+const local=()=>{try{localStorage.hq=JSON.stringify(S)}catch(e){}};
+function render(){topics();stats();home();path();if($('#learn').hidden)next()}
+async function push(){if(!user)return;const u=user,ref=F.doc(db,'users',u.uid);
+ await F.runTransaction(db,async t=>{const s=await t.get(ref);if(user!==u)return;S=merge(S,s.data()||{});t.set(ref,S);
+  t.set(F.doc(db,'board',u.uid),{name:u.displayName||'Bạn học',xp:S.xp,today:S.days[day()]||0,date:day()})});
+ local();render();info.textContent='Đã đồng bộ: '+u.displayName}
+inB.onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(fail);
+outB.onclick=async()=>{clearTimeout(timer);try{await push()}catch(e){fail(e);return}
+ await A.signOut(auth);S={xp:0,cards:{},days:{},mine:[],done:{}};local();render()};
+A.onAuthStateChanged(auth,async u=>{unsub.forEach(f=>f());unsub=[];user=u;window.onsave=null;
+ inB.hidden=!!u;outB.hidden=!u;const bd=document.getElementById('board');bd.replaceChildren();
+ if(!u){info.textContent='Đăng nhập để đồng bộ tiến độ.';return}
+ // không trộn dữ liệu của người khác từng dùng trình duyệt này
+ if(S.owner&&S.owner!==u.uid){S={xp:0,cards:{},days:{},mine:[],done:{}};local();render()}
+ info.textContent='Đang đồng bộ…';
+ try{await push()}catch(e){fail(e);return}
+ window.onsave=()=>{clearTimeout(timer);timer=setTimeout(()=>push().catch(fail),1500)};
+ unsub.push(F.onSnapshot(F.doc(db,'users',u.uid),s=>{if(!s.exists()||s.metadata.hasPendingWrites)return;S=merge(S,s.data());local();stats();if($('#learn').hidden){topics();home()}},fail));
+ unsub.push(F.onSnapshot(F.collection(db,'board'),q=>{bd.replaceChildren(el('h3','Cùng học'),...q.docs.map(d=>d.data()).sort((a,b)=>b.xp-a.xp).map(p=>el('div',`${p.name}: ${p.xp} XP · hôm nay ${p.date===day()?p.today:0} thẻ`,'item')))},fail));
+});
+}catch(e){info.textContent='Không tải được Firebase. Web vẫn lưu trên máy này.';inB.hidden=true}
+</script>
+</body>
+</html>
