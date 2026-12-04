@@ -1280,8 +1280,1305 @@ export const LESSONS = [
       { base: '먹다 (ăn - kính ngữ)', target: 'Dạng kính ngữ + 아/어요', answer: '드세요', rom: 'deu-se-yo', vi: 'ăn (kính ngữ)' },
       { base: '어머니 + 이/가 (kính ngữ)', target: 'Tiểu từ kính ngữ', answer: '어머니께서', rom: 'eo-meo-ni-kke-seo', vi: 'mẹ (chủ ngữ kính ngữ)' },
     ],
-    dialogue: [
+   dialogue: [
       {
         speaker: '민수',
         ko: '린안 씨, 가족이 몇 명이에요?',
-        rom: 'rin-an ssi, ga-jo
+        rom: 'rin-an ssi, ga-jo-gi myeot myeong-i-e-yo?',
+        vi: 'Linh Anh ơi, gia đình bạn có mấy người?',
+        words: [
+          { w: '몇 명이에요?', root: '몇 + 명 + 이에요', rom: 'myeot myeong-i-e-yo', vi: 'có mấy người?' },
+        ],
+      },
+      {
+        speaker: '린안',
+        ko: '네 명이에요. 아버지, 어머니, 언니하고 제가 있어요. 아버지께서는 의사세요.',
+        rom: 'ne myeong-i-e-yo. a-beo-ji, eo-meo-ni, eon-ni-ha-go je-ga i-sseo-yo. a-beo-ji-kke-seo-neun ui-sa-se-yo.',
+        vi: 'Có 4 người ạ. Bố, mẹ, chị gái và tôi. Bố tôi là bác sĩ ạ.',
+        words: [
+          { w: '아버지께서는', root: '아버지 + 께서 + 는', rom: 'a-beo-ji-kke-seo-neun', vi: 'bố tôi thì (kính ngữ)' },
+          { w: '의사세요.', root: '의사 + 이시다 + 어요', rom: 'ui-sa-se-yo', vi: 'là bác sĩ ạ.' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        q: 'Chọn kính ngữ đúng: 선생님께서 책을 ___.',
+        qRom: 'seon-saeng-nim-kke-seo chae-geul ___.',
+        qVi: 'Thầy giáo đang đọc sách.',
+        options: ['읽어요', '읽으세요', '드세요', '계세요'],
+        ans: 1,
+        explain: '읽다 chia kính ngữ -(으)세요 thành 읽으세요.',
+      },
+      {
+        q: 'Kính ngữ của động từ "먹다" (ăn) là gì?',
+        qRom: 'Từ kính ngữ đặc biệt',
+        qVi: 'ăn (kính ngữ)',
+        options: ['주무시다', '계시다', '드시다', '말씀하시다'],
+        ans: 2,
+        explain: '드시다 là kính ngữ của 먹다/마시다.',
+      },
+    ],
+    writingPrompt: {
+      vi: 'Viết 3–4 câu giới thiệu gia đình bạn có mấy người và bố/mẹ bạn làm nghề gì (dùng kính ngữ).',
+      sampleKo: '우리 가족은 네 명이에요. 아버지께서는 회사원이세요. 어머니께서는 선생님이세요. 저는 언니가 한 명 있어요.',
+      sampleRom: 'u-ri ga-jo-geun ne myeong-i-e-yo. a-beo-ji-kke-seo-neun hoe-sa-wo-ni-se-yo. eo-meo-ni-kke-seo-neun seon-saeng-ni-mi-se-yo. jeo-neun eon-ni-ga han myeong i-sseo-yo.',
+      sampleVi: 'Gia đình tôi có 4 người. Bố tôi là nhân viên công ty. Mẹ tôi là giáo viên. Tôi có một người chị gái.',
+      mustHave: ['께서', '세요'],
+    },
+  },
+  {
+    id: 10,
+    week: 'Tuần 11',
+    title: '제10과: 날씨와 계절',
+    viTitle: 'Bài 10: Thời tiết, Bất quy tắc ㅂ & Đuôi -지만',
+    pronunciation: { written: '춥다 → 추워요', spoken: '→ [추워요]', rom: 'chu-wo-yo', vi: 'Bất quy tắc ㅂ biến thành 우' },
+    vocab: [
+      { ko: '봄', rom: 'bom', vi: 'mùa xuân', cat: 'Mùa' },
+      { ko: '여름', rom: 'yeo-reum', vi: 'mùa hè', cat: 'Mùa' },
+      { ko: '가을', rom: 'ga-eul', vi: 'mùa thu', cat: 'Mùa' },
+      { ko: '겨울', rom: 'gyeo-ul', vi: 'mùa đông', cat: 'Mùa' },
+      { ko: '날씨', rom: 'nal-ssi', vi: 'thời tiết', cat: 'Danh từ' },
+      { ko: '덥다', rom: 'deop-tta', vi: 'nóng (BQT ㅂ)', cat: 'Tính từ' },
+      { ko: '춥다', rom: 'chup-tta', vi: 'lạnh (BQT ㅂ)', cat: 'Tính từ' },
+      { ko: '따뜻하다', rom: 'tta-tteu-ta-da', vi: 'ấm áp', cat: 'Tính từ' },
+      { ko: '시원하다', rom: 'si-won-ha-da', vi: 'mát mẻ', cat: 'Tính từ' },
+      { ko: '비가 오다', rom: 'bi-ga o-da', vi: 'trời mưa', cat: 'Thời tiết' },
+    ],
+    grammar: [
+      {
+        pattern: 'Bất quy tắc ㅂ (덥다, 춥다, 맵다, 어렵다)',
+        rom: 'deop-tta → deo-wo-yo / chup-tta → chu-wo-yo',
+        meaning: 'Cách chia các tính từ có patchim ㅂ sang -아/어요',
+        practiceKeyword: '워요',
+        essence: 'Hầu hết tính từ miêu tả thời tiết, cảm giác kết thúc bằng chữ ㅂ (nóng, lạnh, cay, khó, dễ) đều thuộc nhóm "biến hình": chữ ㅂ rụng đi và biến thành 워요.',
+        steps: [
+          'Bước 1: Bỏ 다 ở cuối (VD: 덥다 → 덥, 춥다 → 춥, 어렵다 → 어렵).',
+          'Bước 2: Xóa bỏ phụ âm cuối ㅂ đi (còn 더, 추, 어려).',
+          'Bước 3: Dán thẳng chữ 워요 vào cuối → 더워요 (nóng), 추워요 (lạnh), 어려워요 (khó).',
+        ],
+        comparison: {
+          title: 'Bất quy tắc ㅂ vs Quy tắc thường',
+          rows: [
+            { a: '덥다 / 춥다 / 어렵다 / 쉽다', b: '더워요 / 추워요 / 어려워요 / 쉬워요', diff: 'Nhóm tính từ này biến ㅂ thành 워요.' },
+            { a: '입다 (mặc) / 좁다 (chật)', b: '입어요 / 좁아요 (Không biến đổi)', diff: 'Một số ít từ giữ nguyên ㅂ.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '오늘 날씨가 덥어요 / 춥어요 (Giữ nguyên chữ ㅂ như chia thường)',
+          right: '오늘 날씨가 더워요 / 추워요 (o-neul nal-ssi-ga deo-wo-yo / chu-wo-yo)',
+          why: 'Chữ ㅂ ở cuối 덥다, 춥다 gặp nguyên âm 어 sẽ bị biến thành 우 + 어요 = 워요.',
+        },
+        examples: [
+          { ko: '하노이 여름은 아주 더워요.', rom: 'ha-no-i yeo-reu-meun a-ju deo-wo-yo.', vi: 'Mùa hè ở Hà Nội rất nóng.' },
+          { ko: '한국 겨울은 많이 추워요.', rom: 'han-guk gyeo-u-reun ma-ni chu-wo-yo.', vi: 'Mùa đông ở Hàn Quốc rất lạnh.' },
+        ],
+      },
+      {
+        pattern: 'V/A + 지만',
+        rom: 'V/A + ji-man',
+        meaning: 'Liên từ nối 2 vế trái ngược ("nhưng / tuy... nhưng...")',
+        practiceKeyword: '지만',
+        essence: 'Cấu trúc nối câu siêu dễ: Chỉ cần bỏ 다 ở vế 1 rồi gắn thẳng -지만 vào (không cần xét patchim hay nguyên âm) để nối sang vế 2 mang ý đối lập.',
+        steps: [
+          'Bước 1: Lấy động/tính từ ở cuối vế 1 và bỏ chữ 다 (VD: 춥다 → 춥, 비싸다 → 비싸).',
+          'Bước 2: Gắn thẳng -지만 vào (춥지만 = lạnh nhưng, 비싸지만 = đắt nhưng).',
+          'Bước 3: Viết tiếp vế 2 diễn tả ý trái ngược (VD: 춥지만 눈이 와서 좋아요 = Lạnh nhưng tuyết rơi nên thích).',
+        ],
+        comparison: {
+          title: 'V/A + 지만 (Nối trong 1 câu) vs 그렇지만 (Đứng đầu câu mới)',
+          rows: [
+            { a: '춥지만 좋아요 (1 câu liền)', b: '추워요. 그렇지만 좋아요 (2 câu tách)', diff: '-지만 gắn thẳng vào gốc từ; 그렇지만 đứng sau dấu chấm.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '추워요지만 좋아요 (Chia 어요 trước rồi mới gắn 지만)',
+          right: '춥지만 좋아요 (chup-jji-man jo-a-yo)',
+          why: '-지만 gắn trực tiếp vào gốc từ nguyên bản 춥 (giữ nguyên ㅂ, không chia 어요).',
+        },
+        examples: [
+          { ko: '한국어는 어렵지만 재미있어요.', rom: 'han-gu-geo-neun eo-ryeop-jji-man jae-mi-i-sseo-yo.', vi: 'Tiếng Hàn khó nhưng thú vị.' },
+          { ko: '이 옷은 비싸지만 예뻐요.', rom: 'i o-seun bi-ssa-ji-man ye-ppeo-yo.', vi: 'Cái áo này đắt nhưng đẹp.' },
+        ],
+      },
+    ],
+    conjugations: [
+      { base: '춥다 (lạnh)', target: '+ 아/어요', answer: '추워요', rom: 'chu-wo-yo', vi: 'lạnh' },
+      { base: '덥다 (nóng)', target: '+ 아/어요', answer: '더워요', rom: 'deo-wo-yo', vi: 'nóng' },
+      { base: '어렵다 (khó)', target: '+ 지만', answer: '어렵지만', rom: 'eo-ryeop-jji-man', vi: 'khó nhưng' },
+      { base: '비싸다 (đắt)', target: '+ 지만', answer: '비싸지만', rom: 'bi-ssa-ji-man', vi: 'đắt nhưng' },
+    ],
+    dialogue: [
+      {
+        speaker: '민수',
+        ko: '린안 씨, 베트남 날씨가 어때요?',
+        rom: 'rin-an ssi, be-teu-nam nal-ssi-ga eo-ttae-yo?',
+        vi: 'Linh Anh ơi, thời tiết Việt Nam thế nào?',
+        words: [
+          { w: '어때요?', root: '어떻다 + 아요', rom: 'eo-ttae-yo', vi: 'như thế nào?' },
+        ],
+      },
+      {
+        speaker: '린안',
+        ko: '여름에는 아주 덥지만 겨울에는 따뜻해요. 저는 가을을 제일 좋아해요.',
+        rom: 'yeo-reu-me-neun a-ju deop-jji-man gyeo-u-re-neun tta-tteu-tae-yo. jeo-neun ga-eu-reul je-il jo-a-hae-yo.',
+        vi: 'Mùa hè thì rất nóng nhưng mùa đông thì ấm áp. Tôi thích mùa thu nhất.',
+        words: [
+          { w: '덥지만', root: '덥다 + 지만', rom: 'deop-jji-man', vi: 'nóng nhưng' },
+          { w: '제일', root: '제일', rom: 'je-il', vi: 'nhất' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        q: 'Chia đuôi -아/어요 cho từ "춥다" (lạnh):',
+        qRom: 'chup-tta → ?',
+        qVi: 'lạnh',
+        options: ['춥어요', '추워요', '추아요', '춥아요'],
+        ans: 1,
+        explain: 'Bất quy tắc ㅂ: 춥다 → 추워요.',
+      },
+      {
+        q: 'Nối 2 vế đúng: 음식은 ___ 맛있어요. (Đồ ăn cay nhưng ngon)',
+        qRom: 'eum-si-geun ___ ma-si-sseo-yo.',
+        qVi: 'Đồ ăn cay nhưng ngon',
+        options: ['맵지만', '매워지만', '맵고', '매워서'],
+        ans: 0,
+        explain: '-지만 gắn trực tiếp vào gốc từ 맵다 → 맵지만.',
+      },
+    ],
+    writingPrompt: {
+      vi: 'Viết 3–4 câu về thời tiết ở thành phố của bạn và mùa bạn thích nhất (dùng -지만).',
+      sampleKo: '하노이 날씨는 여름에 덥지만 가을에 시원해요. 저는 가을을 제일 좋아해요. 하늘이 맑고 예뻐요.',
+      sampleRom: 'ha-no-i nal-ssi-neun yeo-reu-me deop-jji-man ga-eu-re si-won-hae-yo. jeo-neun ga-eu-reul je-il jo-a-hae-yo. ha-neu-ri mak-kko ye-ppeo-yo.',
+      sampleVi: 'Thời tiết Hà Nội nóng vào mùa hè nhưng mát mẻ vào mùa thu. Tôi thích mùa thu nhất. Bầu trời trong xanh và đẹp.',
+      mustHave: ['지만'],
+    },
+  },
+  {
+    id: 11,
+    week: 'Tuần 12',
+    title: '제11과: 주말 활동',
+    viTitle: 'Bài 11: Kế hoạch Tương lai -(으)ㄹ 거예요 & Mục đích -(으)러',
+    pronunciation: { written: '갈 거예요', spoken: '→ [갈 꺼예요]', rom: 'gal kkeo-ye-yo', vi: 'Patchim ㄹ làm căng ㄱ thành ㄲ' },
+    vocab: [
+      { ko: '여행하다', rom: 'yeo-haeng-ha-da', vi: 'đi du lịch', cat: 'Hoạt động' },
+      { ko: '등산하다', rom: 'deung-san-ha-da', vi: 'leo núi', cat: 'Hoạt động' },
+      { ko: '수영하다', rom: 'su-yeong-ha-da', vi: 'bơi lội', cat: 'Hoạt động' },
+      { ko: '사진을 찍다', rom: 'sa-ji-neul jjik-tta', vi: 'chụp ảnh', cat: 'Hoạt động' },
+      { ko: '다음 주', rom: 'da-eum ju', vi: 'tuần sau', cat: 'Thời gian' },
+      { ko: '이번 주말', rom: 'i-beon ju-mal', vi: 'cuối tuần này', cat: 'Thời gian' },
+      { ko: '방학', rom: 'bang-hak', vi: 'kỳ nghỉ (hè/đông)', cat: 'Thời gian' },
+      { ko: '백화점', rom: 'baek-hwa-jeom', vi: 'trung tâm thương mại', cat: 'Địa điểm' },
+      { ko: '영화관', rom: 'yeong-hwa-gwan', vi: 'rạp chiếu phim', cat: 'Địa điểm' },
+      { ko: '공원', rom: 'gong-won', vi: 'công viên', cat: 'Địa điểm' },
+    ],
+    grammar: [
+      {
+        pattern: 'V + (으)ㄹ 거예요',
+        rom: 'V + eul / l kkeo-ye-yo',
+        meaning: 'Thì Tương lai / Kế hoạch dự định ("sẽ...")',
+        practiceKeyword: '거예요',
+        essence: 'Dùng để nói về dự định cuối tuần này, tuần sau hoặc kỳ nghỉ sắp tới bạn sẽ làm gì.',
+        steps: [
+          'Bước 1: Bỏ 다 ở cuối động từ gốc (VD: 가다 → 가, 먹다 → 먹, 공부하다 → 공부하).',
+          'Bước 2: Nếu gốc KHÔNG có patchim (hoặc patchim ㄹ) → gắn ㄹ xuống dưới và cộng 거예요: 갈 거예요 (sẽ đi), 공부할 거예요 (sẽ học).',
+          'Bước 3: Nếu gốc CÓ patchim → cộng 을 거예요: 먹을 거예요 (sẽ ăn), 읽을 거예요 (sẽ đọc).',
+        ],
+        comparison: {
+          title: '3 thì thời gian cốt lõi trong tiếng Hàn',
+          rows: [
+            { a: 'Quá khứ: 갔어요 / 먹었어요', b: 'Hiện tại: 가요 / 먹어요', diff: 'Tương lai: 갈 거예요 / 먹을 거예요.' },
+            { a: 'Cách đọc chuẩn: 갈 거예요', b: 'Đọc là [갈 꺼예요]', diff: 'Chữ 거 sau ㄹ luôn đọc căng thành 꺼.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '내일 친구를 만날거에요 (Viết liền không dấu cách và sai chính tả 에요)',
+          right: '내일 친구를 만날 거예요 (nae-il chin-gu-reul man-nal kkeo-ye-yo)',
+          why: 'Bắt buộc có khoảng cách giữa chữ ㄹ và 거예요, và viết đúng là 예요 (không phải 에요).',
+        },
+        examples: [
+          { ko: '이번 주말에 부산에 여행을 갈 거예요.', rom: 'i-beon ju-ma-re bu-sa-ne yeo-haeng-eul gal kkeo-ye-yo.', vi: 'Cuối tuần này tôi sẽ đi du lịch Busan.' },
+          { ko: '집에서 책을 읽을 거예요.', rom: 'ji-be-seo chae-geul il-geul kkeo-ye-yo.', vi: 'Tôi sẽ đọc sách ở nhà.' },
+        ],
+      },
+      {
+        pattern: 'Địa điểm + 에 + V + (으)러 가다/오다',
+        rom: 'N + e + V + eu-reo / reo ga-da',
+        meaning: 'Đi đâu ĐỂ làm gì (Chỉ mục đích di chuyển)',
+        practiceKeyword: '러 ',
+        essence: 'Khi muốn nói "Đi đến A để làm B" (Đi thư viện để học, đi quán ăn để ăn trưa), động từ chỉ mục đích phải gắn -(으)러 ngay trước 가다/오다.',
+        steps: [
+          'Bước 1: Xác định động từ mục đích (VD: 공부하다 học, 먹다 ăn, 보다 xem).',
+          'Bước 2: Gốc KHÔNG có patchim (hoặc patchim ㄹ) → gắn 러 (공부하러, 보러).',
+          'Bước 3: Gốc CÓ patchim → gắn 으러 (먹으러, 읽으러) rồi chốt câu bằng 가요/갔어요/갈 거예요.',
+        ],
+        comparison: {
+          title: '-(으)러 vs -(으)려고',
+          rows: [
+            { a: 'V + (으)러 가다/오다', b: '밥을 먹으러 식당에 가요', diff: '-(으)러 chỉ đi được với động từ di chuyển 가다, 오다, 다니다.' },
+            { a: 'V + (으)려고 + Mọi động từ', b: '한국에 가려고 공부해요', diff: '-(으)려고 đi được với tất cả các động từ khác.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '도서관에 공부하기 위해 가요 (Dịch máy móc chữ "để" bằng 위해)',
+          right: '도서관에 공부하러 가요 (do-seo-gwa-ne gong-bu-ha-reo ga-yo)',
+          why: 'Với động từ đi/đến (가다/오다), người Hàn luôn dùng -(으)러 cho tự nhiên.',
+        },
+        examples: [
+          { ko: '도서관에 공부하러 가요.', rom: 'do-seo-gwa-ne gong-bu-ha-reo ga-yo.', vi: 'Tôi đi đến thư viện để học bài.' },
+          { ko: '식당에 점심을 먹으러 갔어요.', rom: 'sik-ttang-e jeom-si-meul meo-geu-reo ga-sseo-yo.', vi: 'Tôi đã đi đến nhà hàng để ăn trưa.' },
+        ],
+      },
+    ],
+    conjugations: [
+      { base: '여행하다 (du lịch)', target: 'Tương lai + (으)ㄹ 거예요', answer: '여행할 거예요', rom: 'yeo-haeng-hal kkeo-ye-yo', vi: 'sẽ đi du lịch' },
+      { base: '찍다 (chụp ảnh)', target: 'Tương lai + (으)ㄹ 거예요', answer: '찍을 거예요', rom: 'jji-geul kkeo-ye-yo', vi: 'sẽ chụp ảnh' },
+      { base: '먹다 (để ăn)', target: '+ (으)러 가요', answer: '먹으러 가요', rom: 'meo-geu-reo ga-yo', vi: 'đi để ăn' },
+      { base: '보다 (để xem)', target: '+ (으)러 가요', answer: '보러 가요', rom: 'bo-reo ga-yo', vi: 'đi để xem' },
+    ],
+    dialogue: [
+      {
+        speaker: '민수',
+        ko: '린안 씨, 이번 주말에 뭐 할 거예요?',
+        rom: 'rin-an ssi, i-beon ju-ma-re mwo hal kkeo-ye-yo?',
+        vi: 'Linh Anh ơi, cuối tuần này bạn sẽ làm gì?',
+        words: [
+          { w: '뭐 할 거예요?', root: '무엇 + 하다 + ㄹ 거예요', rom: 'mwo hal kkeo-ye-yo', vi: 'sẽ làm gì?' },
+        ],
+      },
+      {
+        speaker: '린안',
+        ko: '친구하고 영화관에 영화를 보러 갈 거예요. 그리고 공원에서 사진을 찍을 거예요.',
+        rom: 'chin-gu-ha-go yeong-hwa-gwa-ne yeong-hwa-reul bo-reo gal kkeo-ye-yo. geu-ri-go gong-wo-ne-seo sa-ji-neul jji-geul kkeo-ye-yo.',
+        vi: 'Tôi sẽ đi xem phim ở rạp cùng bạn. Và sẽ chụp ảnh ở công viên.',
+        words: [
+          { w: '보러 갈 거예요.', root: '보다 + 러 + 가다 + ㄹ 거예요', rom: 'bo-reo gal kkeo-ye-yo', vi: 'sẽ đi để xem.' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        q: 'Chia thì tương lai cho động từ "읽다" (đọc):',
+        qRom: 'ik-tta + -(으)ㄹ 거예요',
+        qVi: 'sẽ đọc',
+        options: ['읽ㄹ 거예요', '읽을 거예요', '읽는 거예요', '읽었어요'],
+        ans: 1,
+        explain: '읽다 có patchim nên cộng 을 거예요 → 읽을 거예요.',
+      },
+      {
+        q: 'Chọn cấu trúc đúng: 백화점에 옷을 ___ 가요.',
+        qRom: 'baek-hwa-jeo-me o-seul ___ ga-yo.',
+        qVi: 'Tôi đi trung tâm thương mại để mua quần áo.',
+        options: ['사러', '사으러', '사고', '사지만'],
+        ans: 0,
+        explain: '사다 không có patchim nên cộng 러 → 사러 가요.',
+      },
+    ],
+    writingPrompt: {
+      vi: 'Viết 3–4 câu kể kế hoạch cuối tuần này của bạn (sẽ đi đâu để làm gì).',
+      sampleKo: '이번 주말에 친구하고 공원에 산책하러 갈 거예요. 그리고 맛있는 음식을 먹을 거예요. 사진을 많이 찍을 거예요.',
+      sampleRom: 'i-beon ju-ma-re chin-gu-ha-go gong-wo-ne san-chaek-ha-reo gal kkeo-ye-yo. geu-ri-go ma-sin-neun eum-si-geul meo-geul kkeo-ye-yo. sa-ji-neul ma-ni jji-geul kkeo-ye-yo.',
+      sampleVi: 'Cuối tuần này tôi sẽ đi dạo ở công viên cùng bạn. Và sẽ ăn đồ ăn ngon. Tôi sẽ chụp thật nhiều ảnh.',
+      mustHave: ['거예요', '러'],
+    },
+  },
+  {
+    id: 12,
+    week: 'Tuần 13',
+    title: '제12과: 교통',
+    viTitle: 'Bài 12: Giao thông, Phương tiện -(으)로 & Mất bao lâu 걸리다',
+    pronunciation: { written: '지하철로', spoken: '→ [지하철로]', rom: 'ji-ha-cheol-lo', vi: 'Patchim ㄹ đi với 로 (không thêm 으)' },
+    vocab: [
+      { ko: '버스', rom: 'beo-seu', vi: 'xe buýt', cat: 'Phương tiện' },
+      { ko: '지하철', rom: 'ji-ha-cheol', vi: 'tàu điện ngầm', cat: 'Phương tiện' },
+      { ko: '택시', rom: 'taek-ssi', vi: 'xe taxi', cat: 'Phương tiện' },
+      { ko: '비행기', rom: 'bi-haeng-gi', vi: 'máy bay', cat: 'Phương tiện' },
+      { ko: '기차', rom: 'gi-cha', vi: 'tàu hỏa', cat: 'Phương tiện' },
+      { ko: '자전거', rom: 'ja-jeon-geo', vi: 'xe đạp', cat: 'Phương tiện' },
+      { ko: '걸어서', rom: 'geo-reo-seo', vi: 'đi bộ (bằng chân)', cat: 'Di chuyển' },
+      { ko: '타다', rom: 'ta-da', vi: 'lên xe / đi (phương tiện)', cat: 'Động từ' },
+      { ko: '갈아타다', rom: 'ga-ra-ta-da', vi: 'chuyển tuyến / đổi xe', cat: 'Động từ' },
+      { ko: '걸리다', rom: 'geol-li-da', vi: 'mất (thời gian)', cat: 'Động từ' },
+    ],
+    grammar: [
+      {
+        pattern: 'Phương tiện + (으)로',
+        rom: 'N + eu-ro / ro',
+        meaning: 'Tiểu từ chỉ phương tiện, công cụ ("bằng xe gì / bằng cách nào")',
+        practiceKeyword: '로 ',
+        essence: 'Dùng để trả lời câu hỏi "Bạn đi đến đó bằng phương tiện gì?".',
+        steps: [
+          'Bước 1: Chọn danh từ phương tiện (버스, 지하철, 택시, 비행기).',
+          'Bước 2: Nếu KHÔNG có patchim HOẶC patchim là ㄹ → gắn 로: 버스로 (bằng xe buýt), 지하철로 (bằng tàu điện ngầm).',
+          'Bước 3: Nếu CÓ patchim khác ㄹ → gắn 으로 (VD: 기차역으로 = hướng về ga tàu). Riêng "đi bộ" không dùng 로 mà dùng 걸어서.',
+        ],
+        comparison: {
+          title: 'N + (으)로 vs N + 을/를 타다',
+          rows: [
+            { a: '버스로 학교에 가요', b: '버스를 타고 학교에 가요', diff: 'Cả hai đều có nghĩa là "Đi học bằng xe buýt".' },
+            { a: '지하철로 (Patchim ㄹ)', b: '지하철으로 (Sai)', diff: 'Patchim ㄹ tuyệt đối không thêm 으.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '지하철으로 가요 (Thêm 으 sau patchim ㄹ)',
+          right: '지하철로 가요 (ji-ha-cheol-lo ga-yo)',
+          why: 'Chữ ㄹ đóng vai trò như không có patchim khi gặp -(으)로, nên gắn thẳng 로.',
+        },
+        examples: [
+          { ko: '집에서 학교까지 버스로 가요.', rom: 'ji-be-seo hak-kkyo-kka-ji beo-seu-ro ga-yo.', vi: 'Từ nhà đến trường tôi đi bằng xe buýt.' },
+          { ko: '하노이에서 서울까지 비행기로 네 시간 걸려요.', rom: 'ha-no-i-e-seo seo-ul-kka-ji bi-haeng-gi-ro ne si-gan geol-lyeo-yo.', vi: 'Từ Hà Nội đến Seoul đi bằng máy bay mất 4 tiếng.' },
+        ],
+      },
+      {
+        pattern: 'A에서 B까지 + Thời gian + 걸리다',
+        rom: 'A-e-seo B-kka-ji + thoi gian + geol-li-da',
+        meaning: 'Từ A đến B mất bao nhiêu thời gian',
+        practiceKeyword: '걸려요',
+        essence: 'Cấu trúc "ruột" khi hỏi đường hoặc tính giờ đi làm/đi học.',
+        steps: [
+          'Bước 1: Điểm xuất phát + 에서, Điểm đích + 까지 (VD: 집에서 회사까지 = từ nhà đến công ty).',
+          'Bước 2: Nêu khoảng thời gian: Lưu ý "tiếng đồng hồ" dùng Số Thuần Hàn + 시간 (한 시간 = 1 tiếng, 두 시간 = 2 tiếng), còn "phút" dùng Số Hán Hàn + 분 (삼십 분 = 30 phút).',
+          'Bước 3: Chốt câu bằng 걸려요 (mất) hoặc 걸렸어요 (đã mất).',
+        ],
+        comparison: {
+          title: '시 (Mốc giờ) vs 시간 (Khoảng thời gian)',
+          rows: [
+            { a: '세 시 (3 giờ chiều - mốc đồng hồ)', b: '세 시간 (3 tiếng đồng hồ - độ dài)', diff: 'Hỏi "mấy giờ" dùng 몇 시; hỏi "mất mấy tiếng" dùng 몇 시간.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '집에서 학교까지 삼십 분 걸어요 (Nhầm 걷다 đi bộ với 걸리다 mất thời gian)',
+          right: '집에서 학교까지 삼십 분 걸려요 (ji-be-seo hak-kkyo-kka-ji sam-sip-ppun geol-lyeo-yo)',
+          why: '걸리다 chia sang -아/어요 thành 걸려요 (mất thời gian), khác với 걸어요 (đi bộ).',
+        },
+        examples: [
+          { ko: '집에서 회사까지 이십 분쯤 걸려요.', rom: 'ji-be-seo hoe-sa-kka-ji i-sip-ppun-jjeum geol-lyeo-yo.', vi: 'Từ nhà đến công ty mất khoảng 20 phút.' },
+        ],
+      },
+    ],
+    conjugations: [
+      { base: '지하철 (tàu điện ngầm)', target: '+ (으)로', answer: '지하철로', rom: 'ji-ha-cheol-lo', vi: 'bằng tàu điện ngầm' },
+      { base: '택시 (taxi)', target: '+ (으)로', answer: '택시로', rom: 'taek-ssi-ro', vi: 'bằng taxi' },
+      { base: '걸리다 (mất thời gian)', target: '+ 아/어요', answer: '걸려요', rom: 'geol-lyeo-yo', vi: 'mất (thời gian)' },
+    ],
+    dialogue: [
+      {
+        speaker: '민수',
+        ko: '집에서 학교까지 어떻게 와요?',
+        rom: 'ji-be-seo hak-kkyo-kka-ji eo-tteo-ke wa-yo?',
+        vi: 'Từ nhà đến trường bạn đi bằng gì?',
+        words: [
+          { w: '집에서 학교까지', root: '집 + 에서 + 학교 + 까지', rom: 'ji-be-seo hak-kkyo-kka-ji', vi: 'từ nhà đến trường' },
+        ],
+      },
+      {
+        speaker: '린안',
+        ko: '저는 버스로 와요. 삼십 분쯤 걸려요.',
+        rom: 'jeo-neun beo-seu-ro wa-yo. sam-sip-ppun-jjeum geol-lyeo-yo.',
+        vi: 'Tôi đi bằng xe buýt. Mất khoảng 30 phút.',
+        words: [
+          { w: '버스로', root: '버스 + 로', rom: 'beo-seu-ro', vi: 'bằng xe buýt' },
+          { w: '걸려요.', root: '걸리다 + 어요', rom: 'geol-lyeo-yo', vi: 'mất thời gian.' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        q: 'Chọn tiểu từ phương tiện đúng: 공항에 지하철___ 가요.',
+        qRom: 'gong-hang-e ji-ha-cheol___ ga-yo.',
+        qVi: 'Tôi đi ra sân bay bằng tàu điện ngầm.',
+        options: ['으로', '로', '에', '에서'],
+        ans: 1,
+        explain: '지하철 kết thúc bằng patchim ㄹ nên đi với 로.',
+      },
+      {
+        q: 'Chọn từ đúng: 서울에서 부산까지 KTX로 두 시간 반 ___.',
+        qRom: 'seo-u-re-seo bu-san-kka-ji KTX-ro du si-gan ban ___.',
+        qVi: 'Từ Seoul đến Busan đi tàu KTX mất 2 tiếng rưỡi.',
+        options: ['걸려요', '걸어요', '타요', '내려요'],
+        ans: 0,
+        explain: '걸리다 (mất thời gian) chia thành 걸려요.',
+      },
+    ],
+    writingPrompt: {
+      vi: 'Viết 3 câu kể từ nhà bạn đến trường/công ty đi bằng phương tiện gì và mất bao lâu.',
+      sampleKo: '우리 집에서 대학교까지 오토바이로 가요. 이십 분쯤 걸려요. 가끔 버스로 가요.',
+      sampleRom: 'u-ri ji-be-seo dae-hak-kkyo-kka-ji o-to-ba-i-ro ga-yo. i-sip-ppun-jjeum geol-lyeo-yo. ga-kkeum beo-seu-ro ga-yo.',
+      sampleVi: 'Từ nhà tôi đến trường đại học đi bằng xe máy. Mất khoảng 20 phút. Thỉnh thoảng tôi đi bằng xe buýt.',
+      mustHave: ['에서', '까지', '걸려요'],
+    },
+  },
+  {
+    id: 13,
+    week: 'Tuần 14',
+    title: '제13과: 전화와 약속',
+    viTitle: 'Bài 13: Điện thoại, Rủ rê -(으)ㄹ까요? & Cấm đoán -지 마세요',
+    pronunciation: { written: '만날까요?', spoken: '→ [만날까요]', rom: 'man-nal-kka-yo', vi: 'Rủ rê lịch sự thân thiện' },
+    vocab: [
+      { ko: '전화하다', rom: 'jeon-hwa-ha-da', vi: 'gọi điện thoại', cat: 'Động từ' },
+      { ko: '약속', rom: 'yak-ssok', vi: 'cuộc hẹn / lời hứa', cat: 'Danh từ' },
+      { ko: '시간이 있다', rom: 'si-ga-ni it-tta', vi: 'có thời gian / rảnh', cat: 'Cụm từ' },
+      { ko: '바쁘다', rom: 'ba-ppeu-da', vi: 'bận rộn (BQT ㅡ)', cat: 'Tính từ' },
+      { ko: '피곤하다', rom: 'pi-gon-ha-da', vi: 'mệt mỏi', cat: 'Tính từ' },
+      { ko: '아프다', rom: 'a-peu-da', vi: 'đau / ốm (BQT ㅡ)', cat: 'Tính từ' },
+      { ko: '기다리다', rom: 'gi-da-ri-da', vi: 'chờ đợi', cat: 'Động từ' },
+      { ko: '늦다', rom: 'neut-tta', vi: 'muộn / trễ', cat: 'Động từ' },
+      { ko: '여보세요', rom: 'yeo-bo-se-yo', vi: 'a-lô (khi nghe điện thoại)', cat: 'Giao tiếp' },
+      { ko: '잠깐만', rom: 'jam-kkan-man', vi: 'một chút thôi', cat: 'Phó từ' },
+    ],
+    grammar: [
+      {
+        pattern: 'V + (으)ㄹ까요?',
+        rom: 'V + eul / l kka-yo',
+        meaning: 'Rủ rê, gợi ý cùng làm gì ("chúng mình... nhé? / hay là... nhỉ?")',
+        practiceKeyword: '까요',
+        essence: 'Dùng khi bạn muốn rủ bạn bè/đồng nghiệp cùng làm gì và hỏi ý kiến họ (Cùng ăn trưa nhé? Mấy giờ gặp nhau nhỉ?).',
+        steps: [
+          'Bước 1: Bỏ 다 ở cuối động từ gốc (VD: 만나다 → 만나, 먹다 → 먹).',
+          'Bước 2: Nếu KHÔNG có patchim (hoặc patchim ㄹ) → gắn ㄹ까요? (만날까요? = gặp nhau nhé?, 갈까요? = đi nhé?).',
+          'Bước 3: Nếu CÓ patchim → gắn 을까요? (먹을까요? = ăn nhé?, 읽을까요? = đọc nhé?).',
+        ],
+        comparison: {
+          title: '-(으)ㄹ까요? (Hỏi ý kiến) vs -(으)ㅂ시다 (Rủ thẳng)',
+          rows: [
+            { a: '같이 점심 먹을까요?', b: '같이 점심 먹읍시다.', diff: '-(으)ㄹ까요? mềm mại, lịch sự hơn vì hỏi ý kiến đối phương.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '내일 같이 영화 봐까요? (Chia 아요 trước khi gắn ㄹ까요)',
+          right: '내일 같이 영화 볼까요? (nae-il ga-chi yeong-hwa bol-kka-yo)',
+          why: 'Gắn thẳng ㄹ vào gốc 보다 → 볼까요?.',
+        },
+        examples: [
+          { ko: '우리 몇 시에 만날까요?', rom: 'u-ri myeot ssi-e man-nal-kka-yo?', vi: 'Chúng mình gặp nhau lúc mấy giờ nhé?' },
+          { ko: '내일 같이 커피 마실까요?', rom: 'nae-il ga-chi keo-pi ma-sil-kka-yo?', vi: 'Ngày mai cùng uống cà phê nhé?' },
+        ],
+      },
+      {
+        pattern: 'V + 지 마세요',
+        rom: 'V + ji ma-se-yo',
+        meaning: 'Khuyên nhủ / Cấm đoán lịch sự ("đừng... / xin đừng...")',
+        practiceKeyword: '지 마세요',
+        essence: 'Cấu trúc cực dễ dùng: chỉ cần bỏ 다 ở cuối động từ và gắn -지 마세요 (Đừng lo, Đừng đến muộn, Đừng chụp ảnh ở đây).',
+        steps: [
+          'Bước 1: Lấy động từ gốc và bỏ chữ 다 (VD: 걱정하다 → 걱정하, 늦다 → 늦, 찍다 → 찍).',
+          'Bước 2: Dán thẳng -지 마세요 vào sau (không cần quan tâm patchim hay nguyên âm).',
+          'Bước 3: Kết quả: 걱정하지 마세요 (Đừng lo lắng), 늦지 마세요 (Đừng đến muộn).',
+        ],
+        comparison: {
+          title: '안 + V (Phủ định) vs V + 지 마세요 (Cấm đoán)',
+          rows: [
+            { a: '안 먹어요 (Tôi không ăn)', b: '먹지 마세요 (Đừng ăn)', diff: '안 kể sự thật; -지 마세요 khuyên/cấm người khác.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '안 늦으세요 (Dùng 안 + -(으)세요 để nói "Đừng muộn")',
+          right: '늦지 마세요 (neut-jji ma-se-yo)',
+          why: 'Không bao giờ ghép 안 với -(으)세요 để khuyên ngăn. "Đừng làm gì" bắt buộc phải dùng -지 마세요.',
+        },
+        examples: [
+          { ko: '너무 걱정하지 마세요.', rom: 'neo-mu geok-jjeong-ha-ji ma-se-yo.', vi: 'Đừng quá lo lắng nhé.' },
+          { ko: '여기에서 사진을 찍지 마세요.', rom: 'yeo-gi-e-seo sa-ji-neul jjik-jji ma-se-yo.', vi: 'Xin đừng chụp ảnh ở đây.' },
+        ],
+      },
+    ],
+    conjugations: [
+      { base: '만나다 (gặp)', target: 'Rủ rê + (으)ㄹ까요?', answer: '만날까요?', rom: 'man-nal-kka-yo', vi: 'gặp nhau nhé?' },
+      { base: '먹다 (ăn)', target: 'Rủ rê + (으)ㄹ까요?', answer: '먹을까요?', rom: 'meo-geul-kka-yo', vi: 'ăn nhé?' },
+      { base: '늦다 (muộn)', target: 'Đừng + 지 마세요', answer: '늦지 마세요', rom: 'neut-jji ma-se-yo', vi: 'đừng đến muộn' },
+      { base: '바쁘다 (bận - BQT ㅡ)', target: '+ 아/어요', answer: '바빠요', rom: 'ba-ppa-yo', vi: 'bận' },
+    ],
+    dialogue: [
+      {
+        speaker: '민수',
+        ko: '여보세요? 린안 씨, 내일 시간 있어요? 같이 저녁 먹을까요?',
+        rom: 'yeo-bo-se-yo? rin-an ssi, nae-il si-gan i-sseo-yo? ga-chi jeo-nyeok meo-geul-kka-yo?',
+        vi: 'A-lô? Linh Anh à, ngày mai bạn có rảnh không? Cùng ăn tối nhé?',
+        words: [
+          { w: '여보세요?', root: '여보세요', rom: 'yeo-bo-se-yo', vi: 'A-lô?' },
+          { w: '먹을까요?', root: '먹다 + 을까요', rom: 'meo-geul-kka-yo', vi: 'cùng ăn nhé?' },
+        ],
+      },
+      {
+        speaker: '린안',
+        ko: '좋아요! 여섯 시에 학교 앞에서 만날까요? 늦지 마세요!',
+        rom: 'jo-a-yo! yeo-seot ssi-e hak-kkyo a-pe-seo man-nal-kka-yo? neut-jji ma-se-yo!',
+        vi: 'Được đấy! Gặp nhau trước cổng trường lúc 6 giờ nhé? Đừng đến muộn đấy!',
+        words: [
+          { w: '늦지 마세요!', root: '늦다 + 지 마세요', rom: 'neut-jji ma-se-yo', vi: 'Đừng đến muộn nhé!' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        q: 'Rủ bạn cùng đi xem phim: 내일 같이 영화 ___?',
+        qRom: 'nae-il ga-chi yeong-hwa ___?',
+        qVi: 'Ngày mai cùng xem phim nhé?',
+        options: ['볼까요', '보을까요', '봤어요', '보지 마세요'],
+        ans: 0,
+        explain: '보다 không có patchim nên cộng ㄹ까요 → 볼까요.',
+      },
+      {
+        q: 'Khuyên bạn "Đừng uống nhiều cà phê": 커피를 많이 ___.',
+        qRom: 'keo-pi-reul ma-ni ___.',
+        qVi: 'Đừng uống nhiều cà phê.',
+        options: ['마시지 마세요', '안 마세요', '마실까요', '마셨어요'],
+        ans: 0,
+        explain: 'Khuyên ngăn dùng V + 지 마세요 → 마시지 마세요.',
+      },
+    ],
+    writingPrompt: {
+      vi: 'Viết đoạn hội thoại 3–4 câu rủ bạn đi uống cà phê cuối tuần và dặn bạn đừng đến muộn.',
+      sampleKo: '토요일에 시간이 있어요? 같이 카페에 갈까요? 두 시에 카페 앞에서 만날까요? 늦지 마세요!',
+      sampleRom: 'to-yo-i-re si-ga-ni i-sseo-yo? ga-chi ka-pe-e gal-kka-yo? du si-e ka-pe a-pe-seo man-nal-kka-yo? neut-jji ma-se-yo!',
+      sampleVi: 'Thứ Bảy bạn có rảnh không? Cùng đi quán cà phê nhé? Gặp nhau trước quán lúc 2 giờ nhé? Đừng đến muộn đấy!',
+      mustHave: ['까요', '지 마세요'],
+    },
+  },
+  {
+    id: 14,
+    week: 'Tuần 15',
+    title: '제14과: 병원에서',
+    viTitle: 'Bài 14: Sức khỏe, Nguyên nhân -아서/어서 & Nghĩa vụ -아/어야 되다',
+    pronunciation: { written: '먹어야 돼요', spoken: '→ [머거야 돼요]', rom: 'meo-geo-ya dwae-yo', vi: 'Diễn tả sự bắt buộc phải làm' },
+    vocab: [
+      { ko: '머리', rom: 'meo-ri', vi: 'đầu / tóc', cat: 'Cơ thể' },
+      { ko: '목', rom: 'mok', vi: 'cổ / họng', cat: 'Cơ thể' },
+      { ko: '배', rom: 'bae', vi: 'bụng', cat: 'Cơ thể' },
+      { ko: '감기에 걸리다', rom: 'gam-gi-e geol-li-da', vi: 'bị cảm cúm', cat: 'Bệnh lý' },
+      { ko: '열이 나다', rom: 'yeo-ri na-da', vi: 'bị sốt', cat: 'Bệnh lý' },
+      { ko: '기침을 하다', rom: 'gi-chi-meul ha-da', vi: 'ho', cat: 'Bệnh lý' },
+      { ko: '약을 먹다', rom: 'ya-geul meok-tta', vi: 'uống thuốc (người Hàn dùng từ "ăn thuốc")', cat: 'Điều trị' },
+      { ko: '푹 쉬다', rom: 'puk swi-da', vi: 'nghỉ ngơi đầy đủ', cat: 'Điều trị' },
+      { ko: '병원에 가다', rom: 'byeong-wo-ne ga-da', vi: 'đi bệnh viện', cat: 'Điều trị' },
+      { ko: '어제부터', rom: 'eo-je-bu-teo', vi: 'từ hôm qua', cat: 'Thời gian' },
+    ],
+    grammar: [
+      {
+        pattern: 'V/A + 아서/어서',
+        rom: 'V/A + a-seo / eo-seo / hae-seo',
+        meaning: 'Chỉ nguyên nhân - kết quả ("vì... nên...")',
+        practiceKeyword: '어서',
+        essence: 'Dùng để giải thích lý do tự nhiên (Vì đau đầu nên tôi uống thuốc, Vì trời mưa nên tôi ở nhà).',
+        steps: [
+          'Bước 1: Chia động/tính từ ở vế nguyên nhân sang dạng -아/어요 trước (VD: 아파요, 피곤해요, 먹어요).',
+          'Bước 2: Bỏ chữ 요 ở cuối đi (còn 아파, 피곤해, 먹어).',
+          'Bước 3: Dán thẳng chữ 서 vào → 아파서 (vì đau), 피곤해서 (vì mệt), 먹어서 (vì ăn).',
+        ],
+        comparison: {
+          title: '2 quy tắc cấm kỵ khi dùng -아서/어서',
+          rows: [
+            { a: 'Cấm chia quá khứ trước -아서/어서', b: '어제 아팠어서 병원에 갔어요 (Sai)', diff: 'Thì quá khứ chỉ chia ở vế cuối: 어제 아파서 병원에 갔어요 (Đúng).' },
+            { a: 'Cấm dùng mệnh lệnh -(으)세요 ở vế sau', b: '추워서 옷을 입으세요 (Sai)', diff: 'Nếu vế sau là câu nhờ vả/mệnh lệnh, phải đổi sang -(으)니까.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '어제 머리가 아팠어서 약을 먹었어요 (Chia quá khứ ở cả hai vế)',
+          right: '어제 머리가 아파서 약을 먹었어요 (eo-je meo-ri-ga a-pa-seo ya-geul meo-geo-sseo-yo)',
+          why: '-아서/어서 không bao giờ đi kèm đuôi quá khứ -았/었- ở phía trước.',
+        },
+        examples: [
+          { ko: '감기에 걸려서 병원에 갔어요.', rom: 'gam-gi-e geol-lyeo-seo byeong-wo-ne ga-sseo-yo.', vi: 'Vì bị cảm nên tôi đã đi bệnh viện.' },
+          { ko: '배가 아파서 밥을 안 먹었어요.', rom: 'bae-ga a-pa-seo ba-beul an meo-geo-sseo-yo.', vi: 'Vì đau bụng nên tôi đã không ăn cơm.' },
+        ],
+      },
+      {
+        pattern: 'V + 아/어야 되다 (하다)',
+        rom: 'V + a / eo / hae-ya dwae-yo',
+        meaning: 'Nghĩa vụ, sự cần thiết ("phải làm gì...")',
+        practiceKeyword: '야 돼요',
+        essence: 'Dùng khi bác sĩ dặn dò hoặc tự nhắc bản thân phải làm việc gì đó (Phải uống thuốc, Phải học tiếng Hàn để thi).',
+        steps: [
+          'Bước 1: Chia động từ sang dạng -아/어요 trước (VD: 먹어요, 가요, 공부해요).',
+          'Bước 2: Bỏ chữ 요 ở cuối đi (còn 먹어, 가, 공부해).',
+          'Bước 3: Gắn thêm 야 돼요 (hoặc 야 해요) vào cuối → 먹어야 돼요 (phải ăn/uống), 가야 돼요 (phải đi), 공부해야 돼요 (phải học).',
+        ],
+        comparison: {
+          title: '-아/어야 돼요 vs -아/어야 해요',
+          rows: [
+            { a: '약을 먹어야 돼요 (Văn nói tự nhiên)', b: '약을 먹어야 해요 (Văn viết / trang trọng)', diff: 'Cả hai đều có nghĩa là "phải" và dùng thay thế cho nhau được.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '약을 먹다야 돼요 (Quên chia 아/어요 trước khi gắn 야 돼요)',
+          right: '약을 먹어야 돼요 (ya-geul meo-geo-ya dwae-yo)',
+          why: 'Luôn chia qua bước -아/어 rồi mới thêm 야 돼요.',
+        },
+        examples: [
+          { ko: '이 약을 하루에 세 번 먹어야 돼요.', rom: 'i ya-geul ha-ru-e se beon meo-geo-ya dwae-yo.', vi: 'Bạn phải uống thuốc này 3 lần một ngày.' },
+          { ko: '집에서 푹 쉬어야 돼요.', rom: 'ji-be-seo puk swi-eo-ya dwae-yo.', vi: 'Bạn phải nghỉ ngơi đầy đủ ở nhà.' },
+        ],
+      },
+    ],
+    conjugations: [
+      { base: '아프다 (đau - BQT ㅡ)', target: 'Vì + 아서/어서', answer: '아파서', rom: 'a-pa-seo', vi: 'vì đau' },
+      { base: '피곤하다 (mệt)', target: 'Vì + 아서/어서', answer: '피곤해서', rom: 'pi-gon-hae-seo', vi: 'vì mệt' },
+      { base: '먹다 (uống thuốc)', target: 'Phải + 아/어야 돼요', answer: '먹어야 돼요', rom: 'meo-geo-ya dwae-yo', vi: 'phải uống/ăn' },
+      { base: '쉬다 (nghỉ ngơi)', target: 'Phải + 아/어야 돼요', answer: '쉬어야 돼요', rom: 'swi-eo-ya dwae-yo', vi: 'phải nghỉ ngơi' },
+    ],
+    dialogue: [
+      {
+        speaker: '의사 (Bác sĩ)',
+        ko: '어디가 아프세요?',
+        rom: 'eo-di-ga a-peu-se-yo?',
+        vi: 'Bạn bị đau ở đâu vậy?',
+        words: [
+          { w: '어디가', root: '어디 + 가', rom: 'eo-di-ga', vi: 'chỗ nào / ở đâu' },
+          { w: '아프세요?', root: '아프다 + 세요', rom: 'a-peu-se-yo', vi: 'bị đau ạ?' },
+        ],
+      },
+      {
+        speaker: '린안',
+        ko: '어제부터 목이 아프고 열이 나요.',
+        rom: 'eo-je-bu-teo mo-gi a-peu-go yeo-ri na-yo.',
+        vi: 'Từ hôm qua tôi bị đau họng và sốt ạ.',
+        words: [
+          { w: '목이 아프고', root: '목 + 이 + 아프다 + 고', rom: 'mo-gi a-peu-go', vi: 'đau họng và' },
+        ],
+      },
+      {
+        speaker: '의사',
+        ko: '감기에 걸렸어요. 이 약을 먹고 집에서 푹 쉬어야 돼요.',
+        rom: 'gam-gi-e geol-lyeo-sseo-yo. i ya-geul meok-kko ji-be-seo puk swi-eo-ya dwae-yo.',
+        vi: 'Bạn bị cảm cúm rồi. Bạn phải uống thuốc này và nghỉ ngơi đầy đủ ở nhà nhé.',
+        words: [
+          { w: '쉬어야 돼요.', root: '쉬다 + 어야 되다', rom: 'swi-eo-ya dwae-yo', vi: 'phải nghỉ ngơi.' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        q: 'Chọn câu ĐÚNG ngữ pháp khi nêu lý do:',
+        qRom: 'Lưu ý thì của vế -아서/어서',
+        qVi: 'Vì hôm qua mệt nên tôi đã ngủ sớm.',
+        options: ['어제 피곤했어서 일찍 잤어요.', '어제 피곤해서 일찍 잤어요.', '어제 피곤하면 일찍 잤어요.', '어제 피곤하지만 일찍 잤어요.'],
+        ans: 1,
+        explain: 'Trước -아서/어서 không chia quá khứ -았/었-, chỉ chia ở vế sau (잤어요).',
+      },
+      {
+        q: 'Chia "Phải đi bệnh viện" (병원에 가다 + -아/어야 돼요):',
+        qRom: 'byeong-wo-ne ga-da → ?',
+        qVi: 'phải đi bệnh viện',
+        options: ['병원에 가야 돼요', '병원에 가어야 돼요', '병원에 갔어야 돼요', '병원에 갈 거예요'],
+        ans: 0,
+        explain: '가다 → 가 + 야 돼요 = 가야 돼요.',
+      },
+    ],
+    writingPrompt: {
+      vi: 'Viết 3–4 câu kể một lần bạn bị ốm (đau ở đâu, vì sao đi bệnh viện và phải làm gì).',
+      sampleKo: '어제 머리가 아프고 열이 났어요. 감기에 걸려서 병원에 갔어요. 의사가 약을 주었어요. 저는 집에서 약을 먹고 푹 쉬어야 돼요.',
+      sampleRom: 'eo-je meo-ri-ga a-peu-go yeo-ri na-sseo-yo. gam-gi-e geol-lyeo-seo byeong-wo-ne ga-sseo-yo. ui-sa-ga ya-geul ju-eo-sseo-yo. jeo-neun ji-be-seo ya-geul meok-kko puk swi-eo-ya dwae-yo.',
+      sampleVi: 'Hôm qua tôi bị đau đầu và sốt. Vì bị cảm nên tôi đã đi bệnh viện. Bác sĩ đã kê thuốc. Tôi phải uống thuốc và nghỉ ngơi ở nhà.',
+      mustHave: ['어서', '야 돼요'],
+    },
+  },
+  {
+    id: 15,
+    week: 'Tuần 16',
+    title: '제15과: 경험과 능력',
+    viTitle: 'Bài 15: Kinh nghiệm -(으)ㄴ 적이 있다 & Khả năng -(으)ㄹ 수 있다',
+    pronunciation: { written: '할 수 있어요', spoken: '→ [할 쑤 이써요]', rom: 'hal ssu i-sseo-yo', vi: 'Chữ 수 sau ㄹ đọc căng thành 쑤' },
+    vocab: [
+      { ko: '운전하다', rom: 'un-jeon-ha-da', vi: 'lái xe', cat: 'Kỹ năng' },
+      { ko: '요리하다', rom: 'yo-ri-ha-da', vi: 'nấu ăn', cat: 'Kỹ năng' },
+      { ko: '기타를 치다', rom: 'gi-ta-reul chi-da', vi: 'đánh đàn guitar', cat: 'Kỹ năng' },
+      { ko: '피아노를 치다', rom: 'pi-a-no-reul chi-da', vi: 'chơi đàn piano', cat: 'Kỹ năng' },
+      { ko: '스키를 타다', rom: 'seu-ki-reul ta-da', vi: 'trượt tuyết', cat: 'Kỹ năng' },
+      { ko: '한복을 입다', rom: 'han-bo-geul ip-tta', vi: 'mặc áo Hanbok', cat: 'Trải nghiệm' },
+      { ko: '김치를 만들다', rom: 'gim-chi-reul man-deul-da', vi: 'làm kim chi', cat: 'Trải nghiệm' },
+      { ko: '번', rom: 'beon', vi: 'lần (한 번, 두 번...)', cat: 'Đơn vị' },
+      { ko: '잘하다', rom: 'jal-ha-da', vi: 'làm giỏi / tốt', cat: 'Động từ' },
+      { ko: '못하다', rom: 'mo-ta-da', vi: 'không thể làm / kém', cat: 'Động từ' },
+    ],
+    grammar: [
+      {
+        pattern: 'V + (으)ㄴ 적이 있다 / 없다',
+        rom: 'V + eun / n jeo-gi it-tta / eop-tta',
+        meaning: 'Diễn tả kinh nghiệm quá khứ ("đã từng... / chưa từng...")',
+        practiceKeyword: '적이',
+        essence: 'Cấu trúc "đỉnh" nhất để kể trải nghiệm trong bài thi nói B1 hoặc phỏng vấn (Tôi đã từng đi Hàn Quốc, Tôi chưa từng trượt tuyết).',
+        steps: [
+          'Bước 1: Bỏ 다 ở cuối động từ gốc (VD: 가다 → 가, 먹다 → 먹, 만들다 → 만들).',
+          'Bước 2: Nếu KHÔNG có patchim → gắn ㄴ xuống dưới; nếu patchim là ㄹ → bỏ ㄹ rồi gắn ㄴ: 간 적이 있어요 (đã từng đi), 만든 적이 있어요 (đã từng làm).',
+          'Bước 3: Nếu CÓ patchim → gắn 은 적이 있어요: 먹은 적이 있어요 (đã từng ăn). Chưa từng thì đổi thành 없어요.',
+        ],
+        comparison: {
+          title: 'V + 았/었어요 (Đã làm) vs V + (으)ㄴ 적이 있어요 (Đã từng trải qua)',
+          rows: [
+            { a: '어제 불고기를 먹었어요', b: '불고기를 먹은 적이 있어요', diff: '-았/었어요 kể sự việc cụ thể; -(으)ㄴ 적이 있다 nhấn mạnh trải nghiệm.' },
+          ],
+        },
+        vietTrap: {
+          wrong: '한국에 갔은 적이 있어요 (Nhét thêm quá khứ 았 trước 은 적이)',
+          right: '한국에 간 적이 있어요 (han-gu-ge gan jeo-gi i-sseo-yo)',
+          why: 'Bản thân chữ -(으)ㄴ đã mang nghĩa quá khứ rồi nên gắn thẳng vào gốc 가, không dùng 갔.',
+        },
+        examples: [
+          { ko: '저는 한복을 입은 적이 있어요.', rom: 'jeo-neun han-bo-geul i-beun jeo-gi i-sseo-yo.', vi: 'Tôi đã từng mặc áo Hanbok rồi.' },
+          { ko: '아직 한국에 간 적이 없어요.', rom: 'a-jik han-gu-ge gan jeo-gi eop-sseo-yo.', vi: 'Tôi vẫn chưa từng đi Hàn Quốc.' },
+        ],
+      },
+      {
+        pattern: 'V + (으)ㄹ 수 있다 / 없다',
+        rom: 'V + eul / l ssu it-tta / eop-tta',
+        meaning: 'Diễn tả khả năng ("có thể... / không thể...")',
+        practiceKeyword: '수 있어요',
+        essence: 'Dùng để khoe năng lực bản thân (Tôi có thể nói tiếng Hàn, Tôi có thể lái xe) hoặc từ chối khéo (Hôm nay tôi không thể đến được).',
+        steps: [
+          'Bước 1: Bỏ 다 ở cuối động từ gốc (VD: 하다 → 하, 읽다 → 읽, 만들다 → 만들).',
+          'Bước 2: Nếu KHÔNG có patchim (hoặc patchim ㄹ) → gắn ㄹ xuống dưới + 수 있어요: 할 수 있어요 (có thể làm), 만들 수 있어요 (có thể làm/chế biến).',
+          'Bước 3: Nếu CÓ patchim → gắn 을 수 있어요: 읽을 수 있어요 (có thể đọc). Không thể thì đổi thành 없어요.',
+        ],
+        comparison: {
+          title: '못 + V vs V + (으)ㄹ 수 없어요',
+          rows: [
+            { a: '수영을 못 해요 (Ngắn gọn)', b: '수영을 할 수 없어요 (Đầy đủ)', diff: 'Cả hai đều có nghĩa là "không biết/không thể bơi".' },
+          ],
+        },
+        vietTrap: {
+          wrong: '한국어를 말할수있어요 (Viết dính liền không có dấu cách)',
+          right: '한국어를 말할 수 있어요 (han-gu-geo-reul mal-hal ssu i-sseo-yo)',
+          why: 'Bắt buộc tách 3 chữ bằng dấu cách: 말할 [cách] 수 [cách] 있어요.',
+        },
+        examples: [
+          { ko: '저는 한국어를 읽고 쓸 수 있어요.', rom: 'jeo-neun han-gu-geo-reul ik-kko sseul ssu i-sseo-yo.', vi: 'Tôi có thể đọc và viết tiếng Hàn.' },
+          { ko: '저는 운전을 할 수 없어요.', rom: 'jeo-neun un-jeo-neul hal ssu eop-sseo-yo.', vi: 'Tôi không thể lái xe ô tô.' },
+        ],
+      },
+    ],
+    conjugations: [
+      { base: '가다 (đã từng đi)', target: '+ (으)ㄴ 적이 있어요', answer: '간 적이 있어요', rom: 'gan jeo-gi i-sseo-yo', vi: 'đã từng đi' },
+      { base: '입다 (đã từng mặc)', target: '+ (으)ㄴ 적이 있어요', answer: '입은 적이 있어요', rom: 'i-beun jeo-gi i-sseo-yo', vi: 'đã từng mặc' },
+      { base: '요리하다 (có thể nấu ăn)', target: '+ (으)ㄹ 수 있어요', answer: '요리할 수 있어요', rom: 'yo-ri-hal ssu i-sseo-yo', vi: 'có thể nấu ăn' },
+      { base: '읽다 (có thể đọc)', target: '+ (으)ㄹ 수 있어요', answer: '읽을 수 있어요', rom: 'il-geul ssu i-sseo-yo', vi: 'có thể đọc' },
+    ],
+    dialogue: [
+      {
+        speaker: '민수',
+        ko: '린안 씨, 한국 음식을 만든 적이 있어요?',
+        rom: 'rin-an ssi, han-guk eum-si-geul man-deun jeo-gi i-sseo-yo?',
+        vi: 'Linh Anh ơi, bạn đã từng nấu món ăn Hàn Quốc chưa?',
+        words: [
+          { w: '만든 적이 있어요?', root: '만들다 + ㄴ 적이 있다', rom: 'man-deun jeo-gi i-sseo-yo', vi: 'đã từng làm/nấu chưa?' },
+        ],
+      },
+      {
+        speaker: '린안',
+        ko: '네, 김밥을 만든 적이 있어요. 불고기도 요리할 수 있어요!',
+        rom: 'ne, gim-ppa-beul man-deun jeo-gi i-sseo-yo. bul-go-gi-do yo-ri-hal ssu i-sseo-yo!',
+        vi: 'Vâng, tôi đã từng làm cơm cuộn Kimbap rồi. Tôi cũng có thể nấu món Bulgogi nữa!',
+        words: [
+          { w: '요리할 수 있어요!', root: '요리하다 + ㄹ 수 있다', rom: 'yo-ri-hal ssu i-sseo-yo', vi: 'có thể nấu ăn!' },
+        ],
+      },
+    ],
+    exercises: [
+      {
+        q: 'Chia "Chưa từng trượt tuyết" (스키를 타다 + -(으)ㄴ 적이 없어요):',
+        qRom: 'seu-ki-reul ta-da → ?',
+        qVi: 'chưa từng trượt tuyết',
+        options: ['스키를 탄 적이 없어요', '스키를 타은 적이 없어요', '스키를 탈 적이 없어요', '스키를 탔 적이 없어요'],
+        ans: 0,
+        explain: '타다 không có patchim nên gắn ㄴ → 탄 적이 없어요.',
+      },
+      {
+        q: 'Chia "Có thể chơi đàn guitar" (기타를 치다 + -(으)ㄹ 수 있어요):',
+        qRom: 'gi-ta-reul chi-da → ?',
+        qVi: 'có thể đánh đàn guitar',
+        options: ['기타를 칠 수 있어요', '기타를 치을 수 있어요', '기타를 친 수 있어요', '기타를 치는 수 있어요'],
+        ans: 0,
+        explain: '치다 không có patchim nên gắn ㄹ → 칠 수 있어요.',
+      },
+    ],
+    writingPrompt: {
+      vi: 'Viết 4 câu tổng kết những việc bạn đã từng trải nghiệm và những kỹ năng bạn có thể làm bằng tiếng Hàn.',
+      sampleKo: '저는 한국 드라마를 많이 본 적이 있어요. 그리고 비빔밥을 만든 적이 있어요. 지금 한국어를 읽고 쓸 수 있어요. 앞으로 한국 친구하고 이야기할 수 있을 거예요.',
+      sampleRom: 'jeo-neun han-guk deu-ra-ma-reul ma-ni bon jeo-gi i-sseo-yo. geu-ri-go bi-bim-ppa-beul man-deun jeo-gi i-sseo-yo. ji-geum han-gu-geo-reul ik-kko sseul ssu i-sseo-yo. a-peu-ro han-guk chin-gu-ha-go i-ya-gi-hal ssu i-sseul kkeo-ye-yo.',
+      sampleVi: 'Tôi đã từng xem nhiều phim Hàn Quốc. Và cũng đã từng làm món cơm trộn. Bây giờ tôi có thể đọc và viết tiếng Hàn. Sắp tới tôi sẽ có thể trò chuyện cùng bạn Hàn Quốc.',
+      mustHave: ['적이 있어요', '수 있어요'],
+    },
+  },
+];
+
+export const TEUIDA_SCENARIOS = [
+  {
+    id: 'cafe_order',
+    title: '1. Gọi đồ uống & Thanh toán tại Quán Cà phê Seoul',
+    level: 'Sơ cấp 1 • Giao tiếp quán xá',
+    desc: 'Luyện phản xạ gọi món, chọn đá/nóng, dùng tại quán hay mang đi và thanh toán thẻ.',
+    turns: [
+      {
+        aiKo: '어서 오세요! 주문하시겠어요?',
+        aiRom: 'eo-seo o-se-yo! ju-mun-ha-si-ge-sseo-yo?',
+        aiVi: 'Xin mời vào ạ! Quý khách muốn gọi món chưa ạ?',
+        words: [
+          { w: '어서 오세요!', root: '어서 + 오다 + 세요', rom: 'eo-seo o-se-yo', vi: 'Xin mời vào!' },
+          { w: '주문하시겠어요?', root: '주문하다 + 시 + 겠 + 어요', rom: 'ju-mun-ha-si-ge-sseo-yo', vi: 'Quý khách gọi món chứ ạ?' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '네, 아이스 아메리카노 한 잔 주세요.',
+            rom: 'ne, a-i-seu a-me-ri-ka-no han jan ju-se-yo.',
+            vi: 'Vâng, cho tôi 1 ly Americano đá ạ.',
+            words: [
+              { w: '아이스 아메리카노', root: '아이스 + 아메리카노', rom: 'a-i-seu a-me-ri-ka-no', vi: 'Americano đá' },
+              { w: '한 잔', root: '하나(rút gọn 한) + 잔', rom: 'han jan', vi: '1 ly / 1 cốc' },
+              { w: '주세요.', root: '주다 + 세요', rom: 'ju-se-yo', vi: 'làm ơn cho tôi.' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '네, 따뜻한 카페라떼 한 잔하고 치즈케이크 하나 주세요.',
+            rom: 'ne, tta-tteu-tan ka-pe-ra-tte han jan-ha-go chi-jeu-ke-i-keu ha-na ju-se-yo.',
+            vi: 'Vâng, cho tôi 1 ly Latte nóng và 1 bánh phô mai ạ.',
+            words: [
+              { w: '따뜻한', root: '따뜻하다 + ㄴ', rom: 'tta-tteu-tan', vi: 'nóng / ấm' },
+              { w: '한 잔하고', root: '한 잔 + 하고', rom: 'han jan-ha-go', vi: '1 ly và' },
+              { w: '하나', root: '하나', rom: 'ha-na', vi: '1 cái (nói tắt tự nhiên)' },
+            ],
+          },
+        ],
+      },
+      {
+        aiKo: '네, 알겠습니다. 드시고 가세요, 아니면 가져가세요?',
+        aiRom: 'ne, al-ge-sseum-ni-da. deu-si-go ga-se-yo, a-ni-myeon ga-jyeo-ga-se-yo?',
+        aiVi: 'Vâng, tôi rõ rồi ạ. Quý khách dùng tại quán hay mang đi ạ?',
+        words: [
+          { w: '드시고 가세요', root: '드시다 + 고 + 가다', rom: 'deu-si-go ga-se-yo', vi: 'dùng tại quán (kính ngữ)' },
+          { w: '가져가세요?', root: '가져가다 + 세요', rom: 'ga-jyeo-ga-se-yo', vi: 'mang đi ạ?' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '여기에서 마실 거예요.',
+            rom: 'yeo-gi-e-seo ma-sil kkeo-ye-yo.',
+            vi: 'Tôi sẽ uống ở đây ạ.',
+            words: [
+              { w: '여기에서', root: '여기 + 에서', rom: 'yeo-gi-e-seo', vi: 'ở đây' },
+              { w: '마실 거예요.', root: '마시다 + ㄹ 거예요', rom: 'ma-sil kkeo-ye-yo', vi: 'sẽ uống.' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '포장해 주세요. 가져갈게요.',
+            rom: 'po-jang-hae ju-se-yo. ga-jyeo-gal-kke-yo.',
+            vi: 'Gói mang về giúp tôi nhé. Tôi mang đi ạ.',
+            words: [
+              { w: '포장해 주세요.', root: '포장하다 + 아 주다', rom: 'po-jang-hae ju-se-yo', vi: 'Đóng gói giúp tôi.' },
+              { w: '가져갈게요.', root: '가져가다 + ㄹ게요', rom: 'ga-jyeo-gal-kke-yo', vi: 'Tôi sẽ mang đi.' },
+            ],
+          },
+        ],
+      },
+      {
+        aiKo: '모두 사천오백 원입니다. 결제는 어떻게 하시겠어요?',
+        aiRom: 'mo-du sa-cheo-no-baek wo-nim-ni-da. gyeol-je-neun eo-tteo-ke ha-si-ge-sseo-yo?',
+        aiVi: 'Tổng cộng hết 4.500 won ạ. Quý khách thanh toán bằng cách nào ạ?',
+        words: [
+          { w: '모두', root: '모두', rom: 'mo-du', vi: 'tổng cộng / tất cả' },
+          { w: '결제는', root: '결제 + 는', rom: 'gyeol-je-neun', vi: 'việc thanh toán thì' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '카드로 계산할게요.',
+            rom: 'ka-deu-ro gye-san-hal-kke-yo.',
+            vi: 'Tôi sẽ thanh toán bằng thẻ ạ.',
+            words: [
+              { w: '카드로', root: '카드 + 로', rom: 'ka-deu-ro', vi: 'bằng thẻ' },
+              { w: '계산할게요.', root: '계산하다 + ㄹ게요', rom: 'gye-san-hal-kke-yo', vi: 'tôi sẽ tính tiền.' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '현금으로 낼게요. 영수증은 버려 주세요.',
+            rom: 'hyeon-geu-meu-ro nael-kke-yo. yeong-su-jeung-eun beo-ryeo ju-se-yo.',
+            vi: 'Tôi trả bằng tiền mặt nhé. Hóa đơn bỏ giúp tôi ạ.',
+            words: [
+              { w: '현금으로', root: '현금 + 으로', rom: 'hyeon-geu-meu-ro', vi: 'bằng tiền mặt' },
+              { w: '영수증은', root: '영수증 + 은', rom: 'yeong-su-jeung-eun', vi: 'hóa đơn thì' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'first_meeting',
+    title: '2. Làm quen Bạn mới & Hỏi thăm Chuyên ngành',
+    level: 'Sơ cấp 1 • Giao tiếp đại học',
+    desc: 'Chào hỏi lần đầu, giới thiệu quốc tịch, chuyên ngành và rủ nhau đi ăn trưa.',
+    turns: [
+      {
+        aiKo: '안녕하세요? 저는 이서연입니다. 한국 대학생이에요.',
+        aiRom: 'an-nyeong-ha-se-yo? jeo-neun i-seo-yeo-nim-ni-da. han-guk dae-hak-ssaeng-i-e-yo.',
+        aiVi: 'Xin chào? Mình là Lee Seoyeon. Mình là sinh viên Hàn Quốc.',
+        words: [
+          { w: '대학생이에요.', root: '대학생 + 이에요', rom: 'dae-hak-ssaeng-i-e-yo', vi: 'là sinh viên đại học.' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '안녕하세요? 저는 린안입니다. 베트남 사람입니다.',
+            rom: 'an-nyeong-ha-se-yo? jeo-neun rin-an-im-ni-da. be-teu-nam sa-ram-im-ni-da.',
+            vi: 'Xin chào? Mình là Linh Anh. Mình là người Việt Nam.',
+            words: [
+              { w: '베트남 사람입니다.', root: '베트남 + 사람 + 입니다', rom: 'be-teu-nam sa-ram-im-ni-da', vi: 'là người Việt Nam.' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '반가워요! 저는 베트남에서 온 린안이라고 해요.',
+            rom: 'ban-ga-wo-yo! jeo-neun be-teu-na-me-seo on rin-a-ni-ra-go hae-yo.',
+            vi: 'Rất vui được gặp bạn! Mình là Linh Anh đến từ Việt Nam.',
+            words: [
+              { w: '베트남에서 온', root: '베트남 + 에서 + 오다 + ㄴ', rom: 'be-teu-na-me-seo on', vi: 'đến từ Việt Nam' },
+            ],
+          },
+        ],
+      },
+      {
+        aiKo: '와, 한국어를 정말 잘하시네요! 전공이 뭐예요?',
+        aiRom: 'wa, han-gu-geo-reul jeong-mal jal-ha-si-ne-yo! jeon-gong-i mwo-ye-yo?',
+        aiVi: 'Oa, bạn nói tiếng Hàn giỏi thật đấy! Chuyên ngành của bạn là gì thế?',
+        words: [
+          { w: '잘하시네요!', root: '잘하다 + 시 + 네요', rom: 'jal-ha-si-ne-yo', vi: 'làm giỏi thật đấy!' },
+          { w: '전공이', root: '전공 + 이', rom: 'jeon-gong-i', vi: 'chuyên ngành' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '제 전공은 영어영문학이에요. 한국어도 공부해요.',
+            rom: 'je jeon-gong-eun yeong-eo-yeong-mun-ha-gi-e-yo. han-gu-geo-do gong-bu-hae-yo.',
+            vi: 'Chuyên ngành của mình là Ngôn ngữ Anh. Mình cũng học tiếng Hàn nữa.',
+            words: [
+              { w: '영어영문학이에요.', root: '영어영문학 + 이에요', rom: 'yeong-eo-yeong-mun-ha-gi-e-yo', vi: 'là Ngôn ngữ & Văn học Anh.' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '아직 많이 부족해요. 요즘 한국어 시험을 준비하고 있어요.',
+            rom: 'a-jik ma-ni bu-jo-kae-yo. yo-jeum han-gu-geo si-heo-meul jun-bi-ha-go i-sseo-yo.',
+            vi: 'Mình vẫn còn thiếu sót nhiều lắm. Dạo này mình đang ôn thi tiếng Hàn.',
+            words: [
+              { w: '준비하고 있어요.', root: '준비하다 + 고 있다', rom: 'jun-bi-ha-go i-sseo-yo', vi: 'đang chuẩn bị.' },
+            ],
+          },
+        ],
+      },
+      {
+        aiKo: '그럼 수업 끝나고 같이 학생식당에서 점심 먹을까요?',
+        aiRom: 'geu-reom su-eop kkeut-na-go ga-chi hak-ssaeng-sik-ttang-e-seo jeom-sim meo-geul-kka-yo?',
+        aiVi: 'Vậy tan học xong chúng mình cùng ăn trưa ở căng-tin sinh viên nhé?',
+        words: [
+          { w: '수업 끝나고', root: '수업 + 끝나다 + 고', rom: 'su-eop kkeut-na-go', vi: 'tan học xong rồi' },
+          { w: '먹을까요?', root: '먹다 + 을까요', rom: 'meo-geul-kka-yo', vi: 'cùng ăn nhé?' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '네, 좋아요! 같이 먹어요.',
+            rom: 'ne, jo-a-yo! ga-chi meo-geo-yo.',
+            vi: 'Vâng, được đấy! Cùng ăn nhé.',
+            words: [
+              { w: '같이 먹어요.', root: '같이 + 먹다 + 어요', rom: 'ga-chi meo-geo-yo', vi: 'cùng ăn nào.' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '너무 좋죠! 열두 시 반에 학생식당 앞에서 만나요.',
+            rom: 'neo-mu jo-chyo! yeol-du si ba-ne hak-ssaeng-sik-ttang a-pe-seo man-na-yo.',
+            vi: 'Quá tuyệt luôn! Gặp nhau trước căng-tin lúc 12 giờ rưỡi nhé.',
+            words: [
+              { w: '열두 시 반에', root: '열둘(rút gọn 열두) + 시 + 반 + 에', rom: 'yeol-du si ba-ne', vi: 'lúc 12 giờ rưỡi' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'asking_directions',
+    title: '3. Hỏi đường & Đi tàu điện ngầm ở Seoul',
+    level: 'Sơ cấp 1 • Tình huống thực tế',
+    desc: 'Hỏi vị trí ga tàu điện ngầm, cách di chuyển và thời gian mất bao lâu.',
+    turns: [
+      {
+        aiKo: '저기요, 말씀 좀 여쭤볼게요. 근처에 지하철역이 어디에 있어요?',
+        aiRom: 'jeo-gi-yo, mal-sseum jom yeo-jjwo-bol-kke-yo. geun-cheo-e ji-ha-cheol-lyeo-gi eo-di-e i-sseo-yo?',
+        aiVi: 'Xin lỗi cho tôi hỏi chút ạ. Gần đây ga tàu điện ngầm ở đâu vậy ạ?',
+        words: [
+          { w: '지하철역이', root: '지하철역 + 이', rom: 'ji-ha-cheol-lyeo-gi', vi: 'ga tàu điện ngầm' },
+          { w: '어디에 있어요?', root: '어디 + 에 + 있다', rom: 'eo-di-e i-sseo-yo', vi: 'ở đâu vậy?' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '지하철역은 은행 옆에 있어요. 저기 앞에 있어요.',
+            rom: 'ji-ha-cheol-lyeo-geun eun-haeng yeo-pe i-sseo-yo. jeo-gi a-pe i-sseo-yo.',
+            vi: 'Ga tàu điện ngầm ở bên cạnh ngân hàng ạ. Ở ngay phía trước kia kìa.',
+            words: [
+              { w: '은행 옆에', root: '은행 + 옆 + 에', rom: 'eun-haeng yeo-pe', vi: 'bên cạnh ngân hàng' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '이 길로 쭉 직진하시면 오른쪽에 바로 보여요.',
+            rom: 'i gil-lo jjuk jik-jjin-ha-si-myeon o-reun-jjo-ge ba-ro bo-yeo-yo.',
+            vi: 'Bạn cứ đi thẳng theo đường này là thấy ngay bên tay phải ạ.',
+            words: [
+              { w: '쭉 직진하시면', root: '쭉 + 직진하다 + 시면', rom: 'jjuk jik-jjin-ha-si-myeon', vi: 'nếu đi thẳng tắp' },
+            ],
+          },
+        ],
+      },
+      {
+        aiKo: '감사합니다! 여기에서 명동까지 지하철로 얼마나 걸려요?',
+        aiRom: 'gam-sa-ham-ni-da! yeo-gi-e-seo myeong-dong-kka-ji ji-ha-cheol-lo eol-ma-na geol-lyeo-yo?',
+        aiVi: 'Cảm ơn bạn! Từ đây đến Myeongdong đi tàu điện ngầm mất bao lâu ạ?',
+        words: [
+          { w: '지하철로', root: '지하철 + 로', rom: 'ji-ha-cheol-lo', vi: 'bằng tàu điện ngầm' },
+          { w: '얼마나 걸려요?', root: '얼마나 + 걸리다', rom: 'eol-ma-na geol-lyeo-yo', vi: 'mất bao lâu?' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '이십 분쯤 걸려요.',
+            rom: 'i-sip-ppun-jjeum geol-lyeo-yo.',
+            vi: 'Mất khoảng 20 phút ạ.',
+            words: [
+              { w: '이십 분쯤', root: '이십 + 분 + 쯤', rom: 'i-sip-ppun-jjeum', vi: 'khoảng 20 phút' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '사호선으로 갈아타면 이십오 분 정도 걸려요.',
+            rom: 'sa-ho-seo-neu-ro ga-ra-ta-myeon i-si-bo bun jeong-do geol-lyeo-yo.',
+            vi: 'Nếu chuyển sang tuyến số 4 thì mất tầm 25 phút ạ.',
+            words: [
+              { w: '갈아타면', root: '갈아타다 + 면', rom: 'ga-ra-ta-myeon', vi: 'nếu chuyển tuyến' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'hospital_pharmacy',
+    title: '4. Khám bệnh & Mua thuốc tại Hiệu thuốc Hàn Quốc',
+    level: 'Sơ cấp 1 • Tình huống cấp thiết',
+    desc: 'Mô tả triệu chứng đau, nghe lời dặn của bác sĩ và cách uống thuốc.',
+    turns: [
+      {
+        aiKo: '안녕하세요. 오늘 어디가 불편해서 오셨어요?',
+        aiRom: 'an-nyeong-ha-se-yo. o-neul eo-di-ga bul-pyeon-hae-seo o-syeo-sseo-yo?',
+        aiVi: 'Xin chào. Hôm nay bạn thấy khó chịu ở đâu mà đến khám vậy?',
+        words: [
+          { w: '불편해서', root: '불편하다 + 아서', rom: 'bul-pyeon-hae-seo', vi: 'vì khó chịu / đau' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '어제부터 머리가 아프고 열이 나요.',
+            rom: 'eo-je-bu-teo meo-ri-ga a-peu-go yeo-ri na-yo.',
+            vi: 'Từ hôm qua tôi bị đau đầu và sốt ạ.',
+            words: [
+              { w: '머리가 아프고', root: '머리 + 가 + 아프다 + 고', rom: 'meo-ri-ga a-peu-go', vi: 'đau đầu và' },
+              { w: '열이 나요.', root: '열 + 이 + 나다', rom: 'yeo-ri na-yo', vi: 'bị sốt.' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '감기에 걸린 것 같아요. 목도 아프고 기침도 많이 해요.',
+            rom: 'gam-gi-e geol-lin geot ga-ta-yo. mok-tto a-peu-go gi-chim-do ma-ni hae-yo.',
+            vi: 'Hình như tôi bị cảm cúm rồi. Họng cũng đau mà ho cũng nhiều nữa.',
+            words: [
+              { w: '감기에 걸린 것 같아요.', root: '감기에 걸리다 + ㄴ 것 같다', rom: 'gam-gi-e geol-lin geot ga-ta-yo', vi: 'hình như bị cảm rồi.' },
+            ],
+          },
+        ],
+      },
+      {
+        aiKo: '목감기네요. 처방전 드릴 테니까 약국에서 약을 받아서 드세요.',
+        aiRom: 'mok-kkam-gi-ne-yo. cheo-bang-jeon deu-ril te-ni-kka yak-kku-ge-seo ya-geul ba-da-seo deu-se-yo.',
+        aiVi: 'Bạn bị cảm cúm viêm họng rồi. Tôi sẽ kê đơn thuốc, bạn ra hiệu thuốc lấy rồi uống nhé.',
+        words: [
+          { w: '처방전', root: '처방전', rom: 'cheo-bang-jeon', vi: 'đơn thuốc' },
+          { w: '약국에서', root: '약국 + 에서', rom: 'yak-kku-ge-seo', vi: 'ở hiệu thuốc' },
+        ],
+        choices: [
+          {
+            levelTag: 'Dễ (An toàn)',
+            ko: '네, 알겠습니다. 이 약은 하루에 몇 번 먹어야 돼요?',
+            rom: 'ne, al-ge-sseum-ni-da. i ya-geun ha-ru-e myeot ppeon meo-geo-ya dwae-yo?',
+            vi: 'Vâng, tôi rõ rồi ạ. Thuốc này một ngày phải uống mấy lần ạ?',
+            words: [
+              { w: '하루에 몇 번', root: '하루 + 에 + 몇 + 번', rom: 'ha-ru-e myeot ppeon', vi: 'một ngày mấy lần' },
+              { w: '먹어야 돼요?', root: '먹다 + 어야 되다', rom: 'meo-geo-ya dwae-yo', vi: 'phải uống ạ?' },
+            ],
+          },
+          {
+            levelTag: 'Tự nhiên (Bản xứ)',
+            ko: '감사합니다 선생님. 식사 후에 바로 먹어야 되나요?',
+            rom: 'gam-sa-ham-ni-da seon-saeng-nim. sik-ssa hu-e ba-ro meo-geo-ya doe-na-yo?',
+            vi: 'Cảm ơn bác sĩ ạ. Có phải uống ngay sau bữa ăn không ạ?',
+            words: [
+              { w: '식사 후에', root: '식사 + 후 + 에', rom: 'sik-ssa hu-e', vi: 'sau bữa ăn' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export const SEJONG_TEST_QUESTIONS = [
+  {
+    id: 1,
+    skill: 'Từ vựng',
+    q: 'Chọn từ thích hợp điền vào chỗ trống: 저는 베트남 ___입니다.',
+    qRom: 'jeo-neun be-teu-nam ___-im-ni-da.',
+    qVi: 'Tôi là người Việt Nam.',
+    options: ['사람', '나라', '이름', '직업'],
+    ans: 0,
+    explain: '베트남 사람 nghĩa là "người Việt Nam".',
+  },
+  {
+    id: 2,
+    skill: 'Ngữ pháp',
+    q: 'Chọn tiểu từ đúng: 동생이 도서관___ 책을 읽어요.',
+    qRom: 'dong-saeng-i do-seo-gwan___ chae-geul il-geo-yo.',
+    qVi: 'Em tôi đọc sách ở thư viện.',
+    options: ['에', '에서', '을', '로'],
+    ans: 1,
+    explain: '읽다 (đọc) là hành động diễn ra tại thư viện nên dùng tiểu từ 에서.',
+  },
+  {
+    id: 3,
+    skill: 'Số đếm',
+    q: 'Cách đọc đúng của "3 giờ 20 phút" là gì?',
+    qRom: 'Giờ dùng số Thuần Hàn, phút dùng số Hán Hàn',
+    qVi: '3 giờ 20 phút',
+    options: ['삼 시 이십 분', '세 시 이십 분', '셋 시 이십 분', '세 시 스무 분'],
+    ans: 1,
+    explain: 'Giờ dùng Thuần Hàn rút gọn (세 시), phút dùng Hán Hàn (이십 분).',
+  },
+  {
+    id: 4,
+    skill: 'Bất quy tắc',
+    q: 'Chia đuôi -아/어요 cho tính từ "춥다" (lạnh):',
+    qRom: 'chup-tta + -아/어요',
+    qVi: 'Trời lạnh',
+    options: ['춥어요', '추워요', '추아요', '춥아요'],
+    ans: 1,
+    explain: 'Tính từ bất quy tắc ㅂ (춥다) bỏ ㅂ thêm 워요 → 추워요.',
+  },
+  {
+    id: 5,
+    skill: 'Ngữ pháp',
+    q: 'Chọn câu đúng nghĩa: "Vì bị cảm nên tôi phải uống thuốc."',
+    qRom: 'Cấu trúc nguyên nhân -아서/어서 và nghĩa vụ -아/어야 돼요',
+    qVi: 'Vì bị cảm nên tôi phải uống thuốc.',
+    options: [
+      '감기에 걸려서 약을 먹어야 돼요.',
+      '감기에 걸리지만 약을 먹지 마세요.',
+      '감기에 걸리러 약을 먹을 거예요.',
+      '감기에 걸렸어서 약을 먹어요.',
+    ],
+    ans: 0,
+    explain: '-아서/어서 chỉ nguyên nhân ("vì...") và -아/어야 돼요 diễn tả sự bắt buộc ("phải...").',
+  },
+  {
+    id: 6,
+    skill: 'Kính ngữ',
+    q: 'Chuyển sang dạng kính ngữ đúng: 할아버지께서 지금 ___.',
+    qRom: 'ha-ra-beo-ji-kke-seo ji-geum ___. (ngủ)',
+    qVi: 'Ông nội bây giờ đang ngủ.',
+    options: ['자요', '주무세요', '계세요', '드세요'],
+    ans: 1,
+    explain: 'Kính ngữ của 자다 (ngủ) là 주무시다 → 주무세요.',
+  },
+  {
+    id: 7,
+    skill: 'Đọc hiểu',
+    q: 'Đọc đoạn sau và chọn đáp án đúng: "저는 주말에 보통 집에서 쉬어요. 그렇지만 이번 주말에는 친구하고 부산에 여행을 갈 거예요."',
+    qRom: 'jeo-neun ju-ma-re bo-tong ji-be-seo swi-eo-yo. geu-reo-chi-man i-beon ju-ma-re-neun chin-gu-ha-go bu-sa-ne yeo-haeng-eul gal kkeo-ye-yo.',
+    qVi: 'Cuối tuần tôi thường nghỉ ngơi ở nhà. Tuy nhiên cuối tuần này tôi sẽ đi du lịch Busan cùng bạn.',
+    options: [
+      'Người này cuối tuần nào cũng đi du lịch Busan.',
+      'Cuối tuần này người này sẽ ở nhà nghỉ ngơi.',
+      'Cuối tuần này người này sẽ đi du lịch Busan cùng bạn.',
+      'Người này đã đi Busan vào tuần trước.',
+    ],
+    ans: 2,
+    explain: 'Câu cuối dùng thì tương lai -(으)ㄹ 거예요: cuối tuần này sẽ đi du lịch Busan cùng bạn.',
+  },
+  {
+    id: 8,
+    skill: 'Phát âm',
+    q: 'Cách phát âm chuẩn của từ "한국어" (tiếng Hàn) là gì?',
+    qRom: 'Quy tắc nối âm (연음화)',
+    qVi: 'Chọn phiên âm phát âm đúng trong ngoặc vuông',
+    options: ['[한국어]', '[한구거]', '[한쿡어]', '[한궁어]'],
+    ans: 1,
+    explain: 'Patchim ㄱ của 국 nối sang nguyên âm ㅇ của 어 tạo thành [한구거] (han-gu-geo).',
+  },
+  {
+    id: 9,
+    skill: 'Ngữ pháp',
+    q: 'Điền cấu trúc đúng: 한국에 ___ 있어요? (Bạn đã từng đi Hàn Quốc chưa?)',
+    qRom: 'han-gu-ge ___ i-sseo-yo?',
+    qVi: 'Hỏi về trải nghiệm quá khứ',
+    options: ['가 본 적이', '갈 적이', '가기 전에', '가야 돼요'],
+    ans: 0,
+    explain: '-(으)ㄴ 적이 있다 diễn tả kinh nghiệm đã từng trải qua trong quá khứ.',
+  },
+  {
+    id: 10,
+    skill: 'Từ vựng',
+    q: 'Cặp từ trái nghĩa nào sau đây ĐÚNG?',
+    qRom: 'Tìm cặp tính từ trái nghĩa chuẩn',
+    qVi: 'Từ trái nghĩa',
+    options: ['비싸다 (đắt) ↔ 싸다 (rẻ)', '덥다 (nóng) ↔ 따뜻하다 (ấm)', '맛있다 (ngon) ↔ 달다 (ngọt)', '바쁘다 (bận) ↔ 피곤하다 (mệt)'],
+    ans: 0,
+    explain: '비싸다 (đắt) trái nghĩa với 싸다 (rẻ).',
+  },
+];
+
+export const CHEAT_SHEET_DATA = {
+  particles: [
+    { p: '은 / 는', role: 'Chủ đề câu', rule: 'Có patchim + 은 | Không patchim + 는', ex: '저는 학생입니다 (Tôi là học sinh)' },
+    { p: '이 / 가', role: 'Chủ ngữ nhấn mạnh', rule: 'Có patchim + 이 | Không patchim + 가', ex: '비가 와요 (Trời mưa)' },
+    { p: '을 / 를', role: 'Tân ngữ trực tiếp', rule: 'Có patchim + 을 | Không patchim + 를', ex: '밥을 먹어요 (Ăn cơm)' },
+    { p: '에', role: 'Thời gian / Đích đến / Vị trí tĩnh', rule: 'Gắn sau thời gian cố định, nơi đến, nơi tồn tại', ex: '학교에 가요 / 집에 있어요' },
+    { p: '에서', role: 'Nơi diễn ra hành động / Xuất phát', rule: 'Gắn sau địa điểm có hành động xảy ra', ex: '식당에서 밥을 먹어요' },
+    { p: '(으)로', role: 'Phương tiện / Phương hướng', rule: 'Không patchim hoặc ㄹ + 로 | Patchim khác + 으로', ex: '버스로 가요 / 지하철로 가요' },
+    { p: '하고 / (이)랑 / 와/과', role: 'Và / Cùng với', rule: '하고, (이)랑 dùng văn nói; 와/과 dùng văn viết', ex: '친구하고 영화를 봐요' },
+  ],
+  numbers: [
+    { num: '1', sino: '일 (il)', native: '하나 → 한 (han)' },
+    { num: '2', sino: '이 (i)', native: '둘 → 두 (du)' },
+    { num: '3', sino: '삼 (sam)', native: '셋 → 세 (se)' },
+    { num: '4', sino: '사 (sa)', native: '넷 → 네 (ne)' },
+    { num: '5', sino: '오 (o)', native: '다섯 (da-seot)' },
+    { num: '6', sino: '육 (yuk)', native: '여섯 (yeo-seot)' },
+    { num: '7', sino: '칠 (chil)', native: '일곱 (il-gop)' },
+    { num: '8', sino: '팔 (pal)', native: '여덟 (yeo-deol)' },
+    { num: '9', sino: '구 (gu)', native: '아홉 (a-hop)' },
+    { num: '10', sino: '십 (sip)', native: '열 (yeol)' },
+    { num: '20', sino: '이십 (i-sip)', native: '스물 → 스무 (seu-mu)' },
+    { num: '100 / 1.000', sino: '백 (baek) / 천 (cheon)', native: 'Dùng số Hán Hàn' },
+  ],
+  tenses: [
+    { name: 'Trang trọng (Khai mạc/Thuyết trình)', form: 'N + 입니다 / V + 습니다(ㅂ니다)', ex: '학생입니다 / 먹습니다 / 갑니다' },
+    { name: 'Hiện tại giao tiếp đời sống', form: 'V/A + 아요 / 어요 / 해요', ex: '가요 / 먹어요 / 공부해요' },
+    { name: 'Quá khứ (Đã làm)', form: 'V/A + 았어요 / 었어요 / 했어요', ex: '갔어요 / 먹었어요 / 공부했어요' },
+    { name: 'Tương lai (Sẽ làm)', form: 'V + (으)ㄹ 거예요', ex: '갈 거예요 / 먹을 거예요' },
+    { name: 'Đang diễn ra (Đang làm)', form: 'V + 고 있어요', ex: '먹고 있어요 / 공부하고 있어요' },
+    { name: 'Mong muốn (Muốn làm)', form: 'V + 고 싶어요', ex: '가고 싶어요 / 먹고 싶어요' },
+    { name: 'Nghĩa vụ (Phải làm)', form: 'V + 아/어야 돼요 (해요)', ex: '가야 돼요 / 먹어야 돼요' },
+    { name: 'Khả năng (Có thể làm)', form: 'V + (으)ㄹ 수 있어요 / 없어요', ex: '할 수 있어요 / 읽을 수 있어요' },
+  ],
+};
