@@ -16,5 +16,5 @@ Web học tiếng Hàn: lộ trình 15 bài và flashcard, học liệu ngữ ph
 
 ## Lưu ý
 - Chưa đăng nhập thì tiến độ chỉ lưu trên trình duyệt đang dùng.
-- apiKey của Firebase web được phép công khai; dữ liệu được bảo vệ bằng Rules.
+- apiKey của Firebase web được phép công khai; dữ liệu được bảo vệ bằng Rules. 
 - Repository công khai: đừng commit email thật trong `firestore.rules`, chỉ sửa trên Firebase Console.
